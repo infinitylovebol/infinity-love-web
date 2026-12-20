@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infinity Love Alojamientos</title>
+<meta name="claude:search" content="Sitio web de una cadena de alojamientos con portada publicitaria, galería de sedes con tarifas por hora y por noche, promociones con fecha de vencimiento y botón de reserva por WhatsApp. Incluye encuesta de satisfacción por QR, tarjeta de lealtad digital con sellos y un panel privado del dueño para fotos, promociones, opiniones y clientes. Tonos vino y rosa, tipografía elegante.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a0710);--ink:light-dark(#2a0a18,#fbe9ee);--soft:light-dark(#7a4a5c,#d9a9b9);
+--wine:#5b0f2e;--wine2:light-dark(#7a1840,#8d1f4b);--blush:light-dark(#fbe3e9,#2c0d1b);--line:light-dark(#efd0d9,#4a1a2e);
+--acc:#ff4f6d;--card:light-dark(#fff,#240b16);--ok:#1f9d63}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:22px}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+.scroll{overflow-x:auto}
+button,.btn{font:600 16px Manrope,sans-serif;border:0;border-radius:999px;padding:12px 20px;min-height:44px;cursor:pointer;background:var(--acc);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn.ghost,button.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+button.sm{padding:6px 14px;min-height:36px;font-size:14px}
+button.del{background:transparent;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{font:16px Manrope,sans-serif;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+.wa{background:#1fae5b}
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:var(--wine);color:#fff}
+nav.top .w{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+nav.top .logo{font:24px "DM Serif Display",serif;text-decoration:none;margin-right:auto}
+nav.top .links{display:flex;gap:2px;flex-wrap:wrap}
+nav.top .links a[aria-current=page]{background:#ffffff26}
+.gear{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff}.gear:hover,.gear[aria-current=page]{background:#ffffff26}
+@media(max-width:600px){nav.top .w{gap:4px 8px;padding-block:6px}nav.top .links{order:3;width:100%}nav.top .links a{padding:6px 8px;font-size:14px}}
+nav.top .links a{flex:none;text-decoration:none;padding:8px 10px;border-radius:8px;white-space:nowrap;font-weight:600;font-size:15px}
+nav.top .links a:hover{background:#ffffff22}
+/* hero */
+.hero{background:var(--wine);color:#fff;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:40px 56px}
+.hero p.lead{font-size:19px;max-width:34em;color:#f9d6df}
+.hero .deal{background:#fff;color:var(--wine);border-radius:20px;padding:18px 20px;margin:20px 0;max-width:30em}
+.hero .deal b{color:var(--acc);font-size:28px;font-family:"DM Serif Display",serif;font-weight:400;display:block;line-height:1.1}
+.hero .pic{aspect-ratio:4/3.4;border-radius:28px;overflow:hidden;background:#3d0820}
+.hero .pic img,.hero .pic svg{width:100%;height:100%;object-fit:cover;display:block}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr}.hero .pic{order:-1;aspect-ratio:16/10}}
+section{padding:56px 0}.view>section:only-child{min-height:60vh}
+section.alt{background:var(--blush)}
+.sub{color:var(--soft);max-width:44em;margin-top:-4px}
+/* sedes */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px;margin-top:24px}
+.sede{background:var(--card);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;aspect-ratio:4/3;background:var(--wine2)}
+.gal>*{flex:0 0 100%;scroll-snap-align:start;width:100%;height:100%;object-fit:cover}
+.sede .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.price{display:flex;gap:18px;flex-wrap:wrap}
+.price div{font-size:13px;color:var(--soft)}.price strong{display:block;font-size:24px;color:var(--ink);font-family:"DM Serif Display",serif;font-weight:400}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tags span{font-size:13px;background:var(--blush);border-radius:999px;padding:3px 10px}
+.sede .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.sede .acts .btn{padding:9px 16px;font-size:15px}
+/* promos */
+.promos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:24px}
+.promo{background:var(--wine);color:#fff;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.promo .big{font:34px/1 "DM Serif Display",serif;color:#ffd0da}
+.promo small{color:#f3b9c7}
+.promo code{background:#ffffff22;padding:2px 8px;border-radius:6px;font-weight:800;letter-spacing:.5px}
+/* reseñas */
+.revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:24px}
+.rev{background:var(--card);border-radius:20px;padding:18px;border:1.5px solid var(--line)}
+.stars{color:var(--acc);font-size:20px;letter-spacing:2px}
+.score{display:flex;gap:28px;flex-wrap:wrap;align-items:end;margin-top:10px}
+.score b{font:52px/1 "DM Serif Display",serif;font-weight:400}
+/* loyalty */
+.card-l{background:linear-gradient(135deg,var(--wine),#a3164f);color:#fff;border-radius:24px;padding:22px;max-width:440px;box-shadow:0 18px 40px #5b0f2e44}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}
+.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed #ffffff88;display:grid;place-items:center;font-style:normal;font-weight:800}
+.stamps i.on{background:#fff;color:var(--acc);border:0}
+.qr{background:#fff;padding:10px;border-radius:12px;display:inline-block}
+.qr img,.qr canvas{display:block;width:120px;height:120px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+footer{background:var(--wine);color:#f9d6df;padding:36px 0}
+footer .w{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+/* panel */
+.panel{padding-block:28px 60px}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid var(--line);margin-bottom:20px}
+.tabs button{background:transparent;color:var(--soft);border-radius:10px 10px 0 0;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--acc)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px}
+.kpi{background:var(--blush);border-radius:18px;padding:16px}
+.kpi b{display:block;font:40px/1 "DM Serif Display",serif;font-weight:400}
+.kpi span{font-size:14px;color:var(--soft)}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 14px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--soft)}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.thumbs figure{margin:0;position:relative;width:110px}.thumbs img,.thumbs svg{width:110px;height:80px;object-fit:cover;border-radius:10px;display:block}
+.thumbs figure div{display:flex;gap:2px;margin-top:4px}.thumbs figure button{padding:2px 8px;min-height:30px;font-size:13px;flex:1}
+.pill{font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--blush)}
+.pill.on{background:var(--ok);color:#fff}
+.note{font-size:13px;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.rate{display:flex;gap:6px}.rate button{background:var(--blush);color:var(--ink);font-size:22px;width:48px;padding:0}.rate button.on{background:var(--acc);color:#fff}
+.view{display:none}.view.on{display:block}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{nav,footer,.noprint{display:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top"><div class="w">
+  <a class="logo" href="#inicio" id="logo">Infinity Love</a>
+  <div class="links" id="menu">
+    <a href="#inicio">Inicio</a><a href="#alojamientos">Alojamientos</a><a href="#promociones">Promociones</a><a href="#opiniones">Opiniones</a><a href="#mi-tarjeta">Mi tarjeta</a>
+  </div>
+  <a class="gear" href="#panel" aria-label="Administrar la página" title="Administrar la página"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></a>
+</div></nav>
+
+<!-- ===== INICIO ===== -->
+<div class="view" id="v-inicio">
+  <header class="hero"><div class="w">
+    <div>
+      <h1 id="h-marca">Infinity Love Alojamientos</h1>
+      <p class="lead" id="h-lema">Cuatro alojamientos en La Paz y El Alto, por hora o por noche. Limpios, seguros y a buen precio.</p>
+      <div class="deal" id="h-deal"></div>
+      <div class="cta"><a class="btn wa" id="h-wa" href="#" data-t="btnReservar">Reservar por WhatsApp</a><a class="btn ghost" href="#alojamientos" data-t="btnVer">Ver alojamientos</a></div>
+    </div>
+    <div class="pic" id="h-pic"></div>
+  </div></header>
+  <section class="alt"><div class="w two">
+    <div>
+      <h2 data-t="lealTitulo">Tarjeta de lealtad</h2>
+      <p class="sub" id="lealtad-txt"></p>
+      <p><a class="btn" href="#mi-tarjeta">Ver mi tarjeta</a></p>
+    </div>
+    <div class="card-l" aria-hidden="true">
+      <div class="row" style="justify-content:space-between"><strong id="demo-marca">Infinity Love</strong><span>Tarjeta de cliente</span></div>
+      <div class="stamps" id="demo-stamps"></div>
+      <span class="note" style="color:#f9d6df">Ejemplo con 6 sellos</span>
+    </div>
+  </div></section>
+</div>
+
+<!-- ===== ALOJAMIENTOS ===== -->
+<div class="view" id="v-alojamientos"><section><div class="w">
+  <h2 data-t="alojTitulo">Nuestros alojamientos</h2>
+  <p class="sub" data-t="alojSub">Elige la sede más cercana. Desliza las fotos para ver las habitaciones.</p>
+  <div class="grid" id="sedes"></div>
+</div></section></div>
+
+<!-- ===== PROMOCIONES ===== -->
+<div class="view" id="v-promociones"><section><div class="w">
+  <h2 data-t="promoTitulo">Promociones vigentes</h2>
+  <p class="sub" data-t="promoSub">Muestra el código al llegar o menciónalo por WhatsApp.</p>
+  <div class="promos" id="promos"></div>
+</div></section></div>
+
+<!-- ===== OPINIONES ===== -->
+<div class="view" id="v-opiniones"><section><div class="w">
+  <h2 data-t="opiTitulo">Lo que dicen nuestros huéspedes</h2>
+  <div class="score" id="score"></div>
+  <div class="revs" id="revs"></div>
+  <p style="margin-top:20px"><a class="btn" href="#opina" data-t="btnOpinar">Dejar mi opinión</a></p>
+</div></section></div>
+
+<!-- ===== ENCUESTA ===== -->
+<div class="view" id="v-opina"><section><div class="w" style="max-width:640px">
+  <h2 data-t="encTitulo">¿Cómo fue tu estadía?</h2>
+  <p class="sub" data-t="encSub">Toma menos de un minuto. Nos ayuda a mejorar.</p>
+  <form id="f-opina" class="box">
+    <label for="o-sede">Sede</label><select id="o-sede"></select>
+    <label>Calificación general</label><div class="rate" data-k="nota"></div>
+    <label>Limpieza</label><div class="rate" data-k="limpieza"></div>
+    <label>Atención</label><div class="rate" data-k="atencion"></div>
+    <label for="o-volver">¿Volverías?</label><select id="o-volver"><option value="si">Sí</option><option value="talvez">Tal vez</option><option value="no">No</option></select>
+    <label for="o-com">Comentario (opcional)</label><textarea id="o-com" rows="3" maxlength="500"></textarea>
+    <label for="o-nom">Tu nombre (opcional, se muestra si destacamos tu opinión)</label><input id="o-nom" maxlength="40">
+    <p><button type="submit">Enviar opinión</button></p>
+  </form>
+  <div id="o-gracias" class="box" hidden><h3>¡Gracias!</h3><p>Tu opinión ya llegó. Como agradecimiento, menciona el código <code id="o-cupon"></code> en tu próxima reserva.</p><a class="btn" href="#inicio">Volver al inicio</a></div>
+</div></section></div>
+
+<!-- ===== MI TARJETA ===== -->
+<div class="view" id="v-tarjeta"><section><div class="w two">
+  <div>
+    <h2 data-t="tarjTitulo">Mi tarjeta de lealtad</h2>
+    <p class="sub" id="t-txt"></p>
+    <form id="f-tarjeta" class="row" style="margin-top:14px">
+      <div style="flex:1 1 220px"><label for="t-wa">Tu número de WhatsApp</label><input id="t-wa" inputmode="tel" placeholder="7XXXXXXX"></div>
+      <button type="submit" style="align-self:end">Buscar</button>
+    </form>
+    <p class="note" id="t-msg"></p>
+  </div>
+  <div id="t-card"></div>
+</div></section></div>
+
+<!-- ===== PANEL ===== -->
+<div class="view" id="v-panel"><div class="w panel">
+  <div id="login" class="box" style="max-width:420px">
+    <h2>Panel del dueño</h2>
+    <form id="f-login"><div id="email-w" hidden><label for="email">Correo</label><input id="email" type="email" autocomplete="username"></div><label for="clave">Contraseña</label><input id="clave" type="password" autocomplete="current-password"><p class="row"><button>Entrar</button><button type="button" class="ghost" id="registro" hidden>Crear cuenta de dueño</button></p></form>
+    <p class="note" id="login-msg">Conectando con la base de datos…</p>
+  </div>
+  <div id="adm" hidden>
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Panel</h2><button class="ghost sm" id="salir">Salir</button></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="tab"></div>
+  </div>
+</div></div>
+
+<footer><div class="w">
+  <div><strong id="f-marca" style="font:24px 'DM Serif Display',serif">Infinity Love</strong><br><span id="f-tel"></span></div>
+  <div class="note" style="color:#f3b9c7" data-t="pie">Pagos por QR bancario o efectivo. Reservas por WhatsApp.</div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtF=s=>{if(!s)return'';const[y,m,d]=s.split('-');return `${+d}/${+m}/${y}`};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
+const KEY='infinitylove-web-v1';
+
+/* ---------- Datos de ejemplo (sedes y tarifas tomadas del sistema; edítalas en el panel) ---------- */
+const SEED={
+ config:{marca:'Infinity Love',lema:'Cuatro alojamientos en La Paz y El Alto, por hora o por noche. Limpios, seguros y a buen precio.',wa:'59176267373',premioSellos:10,premioTexto:'1 noche gratis',unidad:'noche o turno',clave:'1234',cuponOpinion:'GRACIAS10'},
+ sedes:[
+  {id:'il1',nombre:'Infinity Love 1',zona:'Final Castillo',direccion:'Av. Tupak Katari, zona Final Castillo',hora:30,noche:50,cap:'1 a 3 personas',servicios:['TV','Baño privado','Habitación familiar','Matrimonial'],fotos:[],orden:1},
+  {id:'il2',nombre:'Infinity Love 2',zona:'Gran Poder',direccion:'Plaza Gran Poder, zona Mercado Rodríguez',hora:10,noche:30,cap:'1 a 3 personas',servicios:['TV','Habitación familiar','Matrimonial','Individual'],fotos:[],orden:2},
+  {id:'il3',nombre:'Infinity Love 3',zona:'Carretera a Copacabana',direccion:'Carretera a Copacabana, ex Parada 8',hora:10,noche:60,cap:'1 a 2 personas',servicios:['TV','Baño privado','Matrimonial'],fotos:[],orden:3},
+  {id:'il4',nombre:'Infinity Love 4',zona:'Villa Dolores',direccion:'Teleférico Morado, estación Faro Murillo, Villa Dolores',hora:10,noche:50,cap:'2 personas',servicios:['16 habitaciones','Cerca del teleférico'],fotos:[],orden:4}
+ ],
+ promos:[
+  {id:'p1',titulo:'Noche de domingo',detalle:'Domingo a jueves, la noche a precio especial en todas las sedes.',big:'-20%',sede:'todas',vence:'',codigo:'DOMINGO20',activa:true,tipo:'oferta'},
+  {id:'p2',titulo:'Estadía larga',detalle:'Desde 3 noches seguidas, la tercera a mitad de precio.',big:'3ra noche -50%',sede:'todas',vence:'',codigo:'',activa:true,tipo:'larga'},
+  {id:'p3',titulo:'Vuelve pronto',detalle:'Cupón para tu próxima visita dentro de 30 días.',big:'Bs 10 menos',sede:'il4',vence:'',codigo:'VUELVE10',activa:true,tipo:'cupon'}
+ ],
+ opiniones:[],clientes:[]
+};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+SEED.promos[0].vence=addDays(30);SEED.promos[2].vence=addDays(60);
+
+/* ---------- Almacenamiento: en esta versión, en el navegador (demo). Se cambiará por la base de datos. ---------- */
+let D;
+try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!D||!D.config)D=structuredClone(SEED);
+const save=()=>{if(!sb)try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('No se pudo guardar: memoria del navegador llena')}renderSitio()};
+
+/* ---------- Base de datos en la nube (Supabase). Si no responde, la página funciona en modo vista previa. ---------- */
+const SB_URL='https://gfkuglkywkhuyprgggfr.supabase.co',SB_KEY='sb_publishable_pdYpA3iPQ6WVKyiBlYJW2A_Q86hXgu3';
+let sb=null,admin=false;
+const limpia=(t,r)=>{r={...r};if(t==='promos'){r.vence=r.vence||null;r.codigo=r.codigo||null}return r};
+async function put(t,row){if(!sb){save();return true}
+ const{error}=await sb.from(t).upsert(limpia(t,row),{returning:'minimal'});
+ if(error){toast('No se pudo guardar: '+error.message);return false}renderSitio();return true}
+async function quitar(t,id){if(!sb){save();return true}
+ const{error}=await sb.from(t).delete().eq('id',id);if(error){toast('No se pudo borrar: '+error.message);return false}renderSitio();return true}
+async function putConfig(){if(!sb){save();return true}const{clave,...datos}=D.config;
+ const{error}=await sb.from('config').upsert({id:1,datos});if(error){toast('No se pudo guardar: '+error.message);return false}renderSitio();return true}
+async function cargar(){
+ const q=t=>sb.from(t).select('*');
+ const[c,s,p,r]=await Promise.all([q('config').eq('id',1).maybeSingle(),q('sedes').order('orden'),q('promos').order('creado',{ascending:false}),sb.rpc('resumen_opiniones')]);
+ const err=[c,s,p,r].find(x=>x.error);if(err)throw err.error;
+ if(c.data)D.config={...D.config,...c.data.datos};
+ D.sedes=s.data.map(x=>({...x,servicios:x.servicios||[],fotos:x.fotos||[]}));
+ D.promos=p.data.map(x=>({...x,vence:x.vence||'',codigo:x.codigo||''}));
+ D.resumen=r.data;
+ const o=await q('opiniones').order('creado',{ascending:false}).limit(admin?1000:12);D.opiniones=o.data||[];
+ if(admin){const k=await q('clientes').order('creado',{ascending:false});D.clientes=k.data||[]}else D.clientes=[];
+}
+function modoDemo(){$('login-msg').innerHTML='Estás en la <strong>vista previa</strong>: aquí no se conecta la base de datos, así que no se puede crear la cuenta con correo. Para probar el panel usa la contraseña 1234. Tu cuenta de dueño se crea desde tu web en internet.'}
+async function iniciarNube(){
+ if(!window.supabase||!SB_URL){modoDemo();return}
+ try{const cli=window.supabase.createClient(SB_URL,SB_KEY);
+  const ses=await Promise.race([cli.auth.getSession(),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),8000))]);
+  sb=cli;
+  if(ses.data.session){const{data}=await sb.rpc('es_admin');admin=!!data}
+  await cargar();
+  $('email-w').hidden=false;$('registro').hidden=false;$('login-msg').textContent='Entra con el correo y la contraseña de tu cuenta de dueño.';
+  logged=admin;renderSitio();route();
+ }catch(e){sb=null;admin=false;console.warn('Modo vista previa:',e);modoDemo()}
+}
+
+/* ---------- Ilustración de portada / foto vacía ---------- */
+const ART=(t='')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(t||'Ilustración de alojamiento')}"><defs><linearGradient id="g${t.length}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0616"/><stop offset="1" stop-color="#8d1f4b"/></linearGradient></defs><rect width="400" height="300" fill="url(#g${t.length})"/><path d="M0 190 L70 120 L110 150 L170 70 L215 115 L250 90 L330 160 L400 120 L400 300 L0 300Z" fill="#3d0820"/><path d="M150 92 L170 70 L190 92 L180 88 L170 96 L160 88Z" fill="#fbe3e9"/><g fill="#ffd0da">${Array.from({length:46},(_,i)=>`<circle cx="${(i*53)%400}" cy="${205+((i*37)%85)}" r="${1+(i%3)}" opacity="${.4+(i%5)/8}"/>`).join('')}</g><g transform="translate(200 210)"><rect x="-70" y="-80" width="140" height="110" rx="8" fill="#5b0f2e" stroke="#ffd0da" stroke-width="2"/>${[0,1,2].map(r=>[0,1,2,3].map(c=>`<rect x="${-58+c*30}" y="${-68+r*30}" width="20" height="20" rx="3" fill="${(r+c)%3?'#ffcf7a':'#2a0616'}"/>`).join('')).join('')}<path d="M0 -112 c-9 -14 -30 -8 -26 8 c3 12 26 24 26 24 c0 0 23 -12 26 -24 c4 -16 -17 -22 -26 -8z" fill="#ff4f6d"/></g>${t?`<text x="20" y="280" fill="#fbe3e9" font-family="Manrope,sans-serif" font-size="18" font-weight="800">${esc(t)}</text>`:''}</svg>`;
+
+const waLink=(txt)=>`https://wa.me/${encodeURIComponent(D.config.wa)}?text=${encodeURIComponent(txt)}`;
+const sedeN=id=>id==='todas'?'Todas las sedes':(D.sedes.find(s=>s.id===id)?.nombre||'');
+const vigentes=()=>D.promos.filter(p=>p.activa&&(!p.vence||p.vence>=hoy()));
+const stars=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
+const prom=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+
+/* ---------- SITIO ---------- */
+const TXT_DEF={};document.querySelectorAll('[data-t]').forEach(e=>TXT_DEF[e.dataset.t]=e.textContent);
+const TXT_LBL={btnReservar:'Botón de reserva (portada)',btnVer:'Botón ver alojamientos',lealTitulo:'Título tarjeta de lealtad (portada)',alojTitulo:'Título de Alojamientos',alojSub:'Texto de Alojamientos',promoTitulo:'Título de Promociones',promoSub:'Texto de Promociones',opiTitulo:'Título de Opiniones',btnOpinar:'Botón dejar opinión',encTitulo:'Título de la encuesta',encSub:'Texto de la encuesta',tarjTitulo:'Título de Mi tarjeta',pie:'Texto del pie de página'};
+function renderSitio(){
+ const c=D.config;const tx=c.textos||{};
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tx[e.dataset.t]||TXT_DEF[e.dataset.t]);
+ for(const id of['logo','demo-marca','f-marca'])$(id).textContent=c.marca;
+ $('h-marca').textContent=c.marca+' Alojamientos';$('h-lema').textContent=c.lema;
+ document.title=c.marca+' Alojamientos';
+ $('h-wa').href=waLink(`Hola ${c.marca}, quiero reservar una habitación.`);
+ $('f-tel').textContent='WhatsApp: +'+c.wa;
+ const v=vigentes();const top=v[0];
+ $('h-deal').innerHTML=top?`<b>${esc(top.big)}</b>${esc(top.titulo)}. ${esc(top.detalle)}${top.vence?` <span class="note">Hasta el ${esc(fmtF(top.vence))}.</span>`:''}`:'<b>Desde Bs 10</b>la hora, en cualquiera de nuestras cuatro sedes.';
+ const sedes=[...D.sedes].sort((a,b)=>a.orden-b.orden);
+ const portada=c.portada||sedes.flatMap(s=>s.fotos)[0];
+ $('h-pic').innerHTML=portada?`<img src="${esc(portada)}" alt="Habitación">`:ART();
+ $('sedes').innerHTML=sedes.map(s=>`<article class="sede">
+  <div class="gal" tabindex="0" aria-label="Fotos de ${esc(s.nombre)}">${s.fotos.length?s.fotos.map(f=>`<img src="${esc(f)}" alt="${esc(s.nombre)}" loading="lazy">`).join(''):ART(s.zona)}</div>
+  <div class="b"><h3>${esc(s.nombre)}</h3><div class="note">${esc(s.direccion)}</div>
+  <div class="price"><div>Por hora desde<strong>Bs ${esc(s.hora)}</strong></div><div>Por noche desde<strong>Bs ${esc(s.noche)}</strong></div></div>
+  <div class="tags">${[s.cap,...s.servicios].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+  <div class="acts"><a class="btn wa" href="${esc(waLink(`Hola, quiero reservar en ${s.nombre} (${s.zona}).`))}">Reservar</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.direccion+', La Paz, Bolivia')}">Cómo llegar</a></div></div></article>`).join('');
+ $('promos').innerHTML=v.length?v.map(p=>`<article class="promo"><span class="big">${esc(p.big)}</span><h3 style="margin:0">${esc(p.titulo)}</h3><p style="margin:0">${esc(p.detalle)}</p><small>${esc(sedeN(p.sede))}${p.vence?' · hasta el '+esc(fmtF(p.vence)):''}</small>${p.codigo?`<div>Código <code>${esc(p.codigo)}</code></div>`:''}<a class="btn" style="margin-top:8px;align-self:start" href="${esc(waLink(`Hola, quiero usar la promoción "${p.titulo}"${p.codigo?' código '+p.codigo:''}.`))}">Lo quiero</a></article>`).join(''):'<p>Pronto publicaremos nuevas promociones.</p>';
+ const ops=D.opiniones;
+ const dest=ops.filter(o=>o.destacada).slice(0,6);
+ const R=sb&&!admin&&D.resumen?{n:+D.resumen.n,p:+D.resumen.prom}:{n:ops.length,p:prom(ops.map(o=>o.nota))};
+ $('score').innerHTML=R.n?`<div><b>${R.p.toFixed(1)}</b> de 5</div><div class="stars">${stars(R.p)}</div><div class="note">${R.n} opiniones</div>`:'<p class="note">Aún no hay opiniones publicadas. Sé el primero.</p>';
+ $('revs').innerHTML=dest.map(o=>`<div class="rev"><div class="stars">${stars(o.nota)}</div><p>${esc(o.comentario)}</p><div class="note">${esc(o.nombre||'Huésped')} · ${esc(sedeN(o.sede))}</div></div>`).join('');
+ const lt=`Por cada ${c.unidad} recibes un sello. Junta ${c.premioSellos} sellos y te regalamos ${c.premioTexto}. Solo necesitas tu número de WhatsApp.`;
+ $('lealtad-txt').textContent=lt;$('t-txt').textContent=lt;
+ $('demo-stamps').innerHTML=Array.from({length:c.premioSellos},(_,i)=>`<i class="${i<6?'on':''}">${i<6?'♥':i+1}</i>`).join('');
+ $('o-sede').innerHTML=sedes.map(s=>`<option value="${esc(s.id)}">${esc(s.nombre)} · ${esc(s.zona)}</option>`).join('');
+}
+
+/* ---------- Encuesta ---------- */
+const voto={nota:0,limpieza:0,atencion:0};
+document.querySelectorAll('.rate').forEach(r=>{const k=r.dataset.k;r.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" aria-label="${n} de 5">★</button>`).join('');r.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;voto[k]=+b.dataset.n;r.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.n<=voto[k]))})});
+$('f-opina').addEventListener('submit',async e=>{e.preventDefault();
+ if(!voto.nota){toast('Elige una calificación general');return}
+ const op={id:uid(),fecha:hoy(),sede:$('o-sede').value,nota:voto.nota,limpieza:voto.limpieza||voto.nota,atencion:voto.atencion||voto.nota,volver:$('o-volver').value,comentario:$('o-com').value.trim(),nombre:$('o-nom').value.trim(),destacada:false};
+ if(sb){const{error}=await sb.from('opiniones').insert(op,{returning:'minimal'});if(error){toast('No se pudo enviar. Intenta de nuevo.');return}}else{D.opiniones.unshift(op);save()}$('f-opina').hidden=true;$('o-gracias').hidden=false;$('o-cupon').textContent=D.config.cuponOpinion;
+ $('f-opina').reset();for(const k in voto)voto[k]=0;document.querySelectorAll('.rate button').forEach(b=>b.classList.remove('on'));
+});
+
+/* ---------- Tarjeta ---------- */
+const normWa=s=>{s=String(s||'').replace(/\D/g,'');if(s.length===8)s='591'+s;return s};
+function tarjetaHTML(cl){const c=D.config,n=cl.sellos%c.premioSellos||(cl.sellos&&cl.sellos%c.premioSellos===0?c.premioSellos:0),faltan=c.premioSellos-n;
+ return `<div class="card-l"><div class="row" style="justify-content:space-between"><strong style="font:24px 'DM Serif Display',serif">${esc(c.marca)}</strong><span>${esc(cl.nombre)}</span></div>
+ <div class="stamps">${Array.from({length:c.premioSellos},(_,i)=>`<i class="${i<n?'on':''}">${i<n?'♥':i+1}</i>`).join('')}</div>
+ <div class="row" style="justify-content:space-between;align-items:end"><div>${faltan<=0?`<strong>¡Ganaste ${esc(c.premioTexto)}!</strong><br>Muéstrala al llegar.`:`Te faltan <strong>${faltan}</strong> para ${esc(c.premioTexto)}`}<br><span style="font-size:13px;color:#f9d6df">Premios canjeados: ${cl.canjes||0}</span></div><div class="qr" data-qr="IL-${esc(cl.id)}"></div></div></div>`}
+const drawQR=root=>root.querySelectorAll('[data-qr]').forEach(el=>{el.innerHTML='';if(window.QRCode)new QRCode(el,{text:el.dataset.qr,width:240,height:240,correctLevel:QRCode.CorrectLevel.M});else el.textContent=el.dataset.qr});
+$('f-tarjeta').addEventListener('submit',async e=>{e.preventDefault();const w=normWa($('t-wa').value);let cl;
+ if(sb){const{data,error}=await sb.rpc('mi_tarjeta',{p_wa:w});if(error){$('t-msg').textContent='No se pudo consultar. Intenta de nuevo.';return}cl=data?.[0]}else cl=D.clientes.find(c=>c.wa===w);
+ if(!cl){$('t-card').innerHTML='';$('t-msg').textContent='No encontramos ese número. Pide al personal que te registre en tu próxima visita.';return}
+ $('t-msg').textContent='';$('t-card').innerHTML=tarjetaHTML(cl);drawQR($('t-card'))});
+
+/* ---------- PANEL ---------- */
+let tabAct='resumen',logged=false;
+try{logged=sessionStorage.getItem(KEY+'-in')==='1'}catch(e){}
+$('f-login').addEventListener('submit',async e=>{e.preventDefault();
+ if(sb){const{error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('clave').value});
+  if(error){$('login-msg').textContent=/confirm/i.test(error.message)?'Primero confirma tu correo con el enlace que te enviamos.':'Correo o contraseña incorrectos.';return}
+  const{data}=await sb.rpc('es_admin');admin=!!data;if(!admin){$('login-msg').textContent='Esta cuenta no es la del dueño.';await sb.auth.signOut();return}
+  logged=true;$('clave').value='';await cargar();renderSitio();showPanel();return}
+ if($('clave').value===D.config.clave){logged=true;try{sessionStorage.setItem(KEY+'-in','1')}catch(e){}$('clave').value='';showPanel()}else $('login-msg').textContent='Contraseña incorrecta.'});
+$('registro').addEventListener('click',async()=>{const email=$('email').value.trim(),pw=$('clave').value;if(!email||pw.length<8){$('login-msg').textContent='Escribe tu correo y una contraseña de al menos 8 caracteres.';return}
+ const{error}=await sb.auth.signUp({email,password:pw,options:{emailRedirectTo:location.href.split('#')[0]+'#panel'}});
+ $('login-msg').textContent=error?'No se pudo crear: '+error.message:'Listo. Revisa tu correo, confirma la cuenta y luego entra aquí.'});
+$('salir').addEventListener('click',async()=>{if(sb){await sb.auth.signOut();admin=false;await cargar();renderSitio()}logged=false;try{sessionStorage.removeItem(KEY+'-in')}catch(e){}showPanel()});
+const TABS=[['resumen','Resumen'],['promos','Promociones'],['sedes','Alojamientos y fotos'],['opis','Opiniones'],['clientes','Clientes y lealtad'],['ajustes','Página, ajustes y QR']];
+function showPanel(){$('login').hidden=logged;$('adm').hidden=!logged;if(!logged)return;
+ $('tabs').innerHTML=TABS.map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${k===tabAct}">${t}</button>`).join('');renderTab()}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tabAct=b.dataset.t;showPanel()});
+
+const sedeOpts=(sel,todas)=>(todas?`<option value="todas">Todas las sedes</option>`:'')+D.sedes.map(s=>`<option value="${esc(s.id)}" ${s.id===sel?'selected':''}>${esc(s.nombre)}</option>`).join('');
+function renderTab(){const T=$('tab');const c=D.config;
+ if(tabAct==='resumen'){const o=D.opiniones,mes=o.filter(x=>x.fecha>=addDays(-30));
+  const cerca=D.clientes.filter(x=>c.premioSellos-(x.sellos%c.premioSellos)<=2&&x.sellos>0).sort((a,b)=>(b.sellos%c.premioSellos)-(a.sellos%c.premioSellos));
+  const porSede=D.sedes.map(s=>{const a=o.filter(x=>x.sede===s.id);return{n:s.nombre,p:prom(a.map(x=>x.nota)),c:a.length}});
+  T.innerHTML=`<div class="kpis"><div class="kpi"><b>${o.length?prom(o.map(x=>x.nota)).toFixed(1):'–'}</b><span>Nota promedio (${o.length} opiniones)</span></div>
+  <div class="kpi"><b>${o.length?Math.round(o.filter(x=>x.volver==='si').length/o.length*100)+'%':'–'}</b><span>Volvería</span></div>
+  <div class="kpi"><b>${mes.length}</b><span>Opiniones en 30 días</span></div><div class="kpi"><b>${vigentes().length}</b><span>Promociones activas</span></div>
+  <div class="kpi"><b>${D.clientes.length}</b><span>Clientes en lealtad</span></div></div>
+  <div class="two" style="margin-top:20px"><div class="box"><h3>Nota por sede</h3>${porSede.map(s=>`<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><span>${esc(s.n)}</span><strong>${s.c?s.p.toFixed(1):'sin datos'}</strong></div><div class="bar"><i style="width:${s.p/5*100}%"></i></div></div>`).join('')}</div>
+  <div class="box"><h3>Cerca del premio</h3>${cerca.length?cerca.map(x=>`<div class="row" style="justify-content:space-between;padding:6px 0"><span>${esc(x.nombre)} · faltan ${c.premioSellos-(x.sellos%c.premioSellos)}</span><a class="btn sm wa" style="padding:6px 14px;min-height:36px;font-size:14px" href="${esc(`https://wa.me/${x.wa}?text=${encodeURIComponent(`Hola ${x.nombre}, ¡te faltan ${c.premioSellos-(x.sellos%c.premioSellos)} sellos para ${c.premioTexto} en ${c.marca}! Te esperamos.`)}`)}">Avisar</a></div>`).join(''):'<p class="note">Nadie está a 2 sellos o menos del premio.</p>'}</div></div>
+  <div class="box"><h3>Peores comentarios recientes</h3>${o.filter(x=>x.nota<=3).slice(0,5).map(x=>`<p><span class="stars">${stars(x.nota)}</span> ${esc(sedeN(x.sede))} · ${esc(fmtF(x.fecha))}<br>${esc(x.comentario||'(sin comentario)')}</p>`).join('')||'<p class="note">Ninguna opinión de 3 estrellas o menos.</p>'}</div>`}
+
+ if(tabAct==='promos'){T.innerHTML=`<form class="box" id="fp"><h3>Nueva promoción</h3><div class="f2">
+  <div><label for="p-tit">Título</label><input id="p-tit" required maxlength="50" placeholder="Ej. Noche de domingo"></div>
+  <div><label for="p-big">Beneficio en grande</label><input id="p-big" required maxlength="24" placeholder="Ej. -20% o 2x1"></div>
+  <div><label for="p-tipo">Tipo</label><select id="p-tipo"><option value="oferta">Oferta</option><option value="cupon">Cupón de regreso</option><option value="larga">Estadía larga</option></select></div>
+  <div><label for="p-sede">Sede</label><select id="p-sede">${sedeOpts('todas',true)}</select></div>
+  <div><label for="p-vence">Vence</label><input id="p-vence" type="date"></div>
+  <div><label for="p-cod">Código (opcional)</label><input id="p-cod" maxlength="20"></div></div>
+  <label for="p-det">Detalle</label><textarea id="p-det" rows="2" maxlength="200"></textarea><p><button>Publicar</button></p></form>
+  <div class="box scroll"><table class="stack"><thead><tr><th>Promoción</th><th>Sede</th><th>Vence</th><th>Estado</th><th></th></tr></thead><tbody>${D.promos.map(p=>{const venc=p.vence&&p.vence<hoy();return`<tr><td><strong>${esc(p.big)}</strong> ${esc(p.titulo)}<br><span class="note">${esc(p.detalle)}${p.codigo?' · '+esc(p.codigo):''}</span></td><td>${esc(sedeN(p.sede))}</td><td>${esc(fmtF(p.vence))||'Sin fecha'}</td><td><span class="pill ${p.activa&&!venc?'on':''}">${venc?'Vencida':p.activa?'Activa':'Pausada'}</span></td><td><div class="row"><button class="sm ghost" data-a="tog" data-id="${p.id}">${p.activa?'Pausar':'Activar'}</button><button class="sm del" data-a="del" data-id="${p.id}">Borrar</button></div></td></tr>`}).join('')}</tbody></table></div>`;
+  $('fp').addEventListener('submit',async e=>{e.preventDefault();D.promos.unshift({id:uid(),titulo:$('p-tit').value.trim(),big:$('p-big').value.trim(),tipo:$('p-tipo').value,sede:$('p-sede').value,vence:$('p-vence').value,codigo:$('p-cod').value.trim().toUpperCase(),detalle:$('p-det').value.trim(),activa:true});if(await put('promos',D.promos[0]))toast('Promoción publicada');renderTab()});
+  T.querySelector('tbody').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const i=D.promos.findIndex(p=>p.id===b.dataset.id);if(i<0)return;
+   if(b.dataset.a==='tog'){D.promos[i].activa=!D.promos[i].activa;await put('promos',D.promos[i])}else{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='¿Seguro?';return}const[x]=D.promos.splice(i,1);await quitar('promos',x.id)}renderTab()})}
+
+ if(tabAct==='sedes'){T.innerHTML=[...D.sedes].sort((a,b)=>a.orden-b.orden).map(s=>`<form class="box" data-id="${s.id}"><h3>${esc(s.nombre)}</h3><div class="f2">
+  <div><label>Nombre</label><input name="nombre" value="${esc(s.nombre)}"></div><div><label>Zona</label><input name="zona" value="${esc(s.zona)}"></div>
+  <div><label>Por hora desde (Bs)</label><input name="hora" type="number" min="0" value="${esc(s.hora)}"></div><div><label>Por noche desde (Bs)</label><input name="noche" type="number" min="0" value="${esc(s.noche)}"></div>
+  <div><label>Capacidad</label><input name="cap" value="${esc(s.cap)}"></div><div><label>Orden en la web</label><input name="orden" type="number" value="${esc(s.orden)}"></div></div>
+  <label>Dirección</label><input name="direccion" value="${esc(s.direccion)}">
+  <label>Servicios (separados por coma)</label><input name="servicios" value="${esc(s.servicios.join(', '))}">
+  <label>Fotos (la primera es la principal)</label><div class="thumbs">${s.fotos.map((f,i)=>`<figure><img src="${esc(f)}" alt=""><div><button type="button" class="ghost" data-f="up" data-i="${i}" aria-label="Mover antes">◀</button><button type="button" class="ghost" data-f="down" data-i="${i}" aria-label="Mover después">▶</button><button type="button" class="del" data-f="del" data-i="${i}" aria-label="Quitar">✕</button></div></figure>`).join('')||'<span class="note">Sin fotos todavía.</span>'}</div>
+  <input type="file" accept="image/*" multiple style="margin-top:10px" aria-label="Subir fotos">
+  <p><button>Guardar cambios</button></p></form>`).join('')+`<p class="note">En la vista previa las fotos se guardan solo en este navegador (caben unas 15 a 20). Con la base de datos se guardarán en la nube.</p>`;
+  T.querySelectorAll('form').forEach(f=>{const s=D.sedes.find(x=>x.id===f.dataset.id);
+   f.addEventListener('submit',async e=>{e.preventDefault();const g=n=>f.elements[n].value.trim();Object.assign(s,{nombre:g('nombre'),zona:g('zona'),hora:+g('hora'),noche:+g('noche'),cap:g('cap'),orden:+g('orden'),direccion:g('direccion'),servicios:g('servicios').split(',').map(x=>x.trim()).filter(Boolean)});if(await put('sedes',s))toast('Guardado');renderTab()});
+   f.querySelector('input[type=file]').addEventListener('change',async e=>{toast('Subiendo fotos…');try{for(const file of e.target.files)s.fotos.push(await subirFoto(file,s.id))}catch(er){toast('No se pudo subir una foto')}if(await put('sedes',s))toast('Fotos agregadas');renderTab()});
+   f.querySelector('.thumbs').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,F=s.fotos;
+    if(b.dataset.f==='del')F.splice(i,1);else{const j=b.dataset.f==='up'?i-1:i+1;if(j<0||j>=F.length)return;[F[i],F[j]]=[F[j],F[i]]}await put('sedes',s);renderTab()})})}
+
+ if(tabAct==='opis'){const o=D.opiniones;T.innerHTML=`<div class="box"><p class="note">Marca "Mostrar en la web" en las mejores opiniones para que aparezcan en la portada.</p>${o.length?`<div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Sede</th><th>Nota</th><th>Limpieza / Atención</th><th>Volvería</th><th>Comentario</th><th>En la web</th></tr></thead><tbody>${o.map(x=>`<tr><td>${esc(fmtF(x.fecha))}</td><td>${esc(sedeN(x.sede))}</td><td><span class="stars">${stars(x.nota)}</span></td><td>${x.limpieza} / ${x.atencion}</td><td>${esc(x.volver)}</td><td>${esc(x.comentario)}${x.nombre?`<br><span class="note">${esc(x.nombre)}</span>`:''}</td><td><input type="checkbox" data-id="${x.id}" ${x.destacada?'checked':''} aria-label="Mostrar en la web" style="width:24px;min-height:24px"></td></tr>`).join('')}</tbody></table></div>`:'<p>Todavía no hay opiniones. Imprime el QR de la encuesta en Ajustes y ponlo en cada habitación.</p>'}</div>`;
+  T.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.addEventListener('change',async()=>{const x=D.opiniones.find(y=>y.id===cb.dataset.id);x.destacada=cb.checked;if(!await put('opiniones',x))return;toast(cb.checked?'Se muestra en la web':'Oculta de la web')}))}
+
+ if(tabAct==='clientes'){const q=(renderTab.q||'').toLowerCase();const L=D.clientes.filter(x=>!q||x.nombre.toLowerCase().includes(q)||x.wa.includes(q));const v=vigentes();
+  T.innerHTML=`<form class="box" id="fc"><h3>Registrar cliente</h3><div class="f2"><div><label for="c-nom">Nombre</label><input id="c-nom" required maxlength="40"></div><div><label for="c-wa">WhatsApp</label><input id="c-wa" required inputmode="tel" placeholder="7XXXXXXX"></div><div><label for="c-sede">Primera visita en</label><select id="c-sede">${sedeOpts(D.sedes[0].id)}</select></div></div><p><button>Registrar con 1 sello</button></p></form>
+  <div class="box"><div class="row"><div style="flex:1 1 220px"><label for="c-q">Buscar</label><input id="c-q" value="${esc(renderTab.q||'')}" placeholder="Nombre o número"></div>
+  <div style="flex:1 1 220px"><label for="c-promo">Oferta para enviar</label><select id="c-promo">${v.map(p=>`<option value="${p.id}">${esc(p.big+' · '+p.titulo)}</option>`).join('')||'<option value="">No hay promociones activas</option>'}</select></div></div>
+  <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Cliente</th><th>Sellos</th><th>Visitas</th><th>Última</th><th>Acciones</th></tr></thead><tbody>${L.map(x=>{const n=x.sellos%c.premioSellos,gan=x.sellos>0&&n===0&&x.sellos/c.premioSellos>(x.canjes||0);return`<tr><td><strong>${esc(x.nombre)}</strong><br><span class="note">+${esc(x.wa)}</span></td><td>${gan?`<span class="pill on">¡Premio!</span>`:`${n} / ${c.premioSellos}`}</td><td>${x.visitas.length}</td><td>${esc(fmtF(x.visitas.at(-1)?.fecha))}</td><td><div class="row"><button class="sm" data-a="sello" data-id="${x.id}">+1 sello</button>${gan?`<button class="sm ghost" data-a="canje" data-id="${x.id}">Canjear premio</button>`:''}<button class="sm ghost" data-a="oferta" data-id="${x.id}">Enviar oferta</button><button class="sm ghost" data-a="ver" data-id="${x.id}">Tarjeta</button><button class="sm del" data-a="del" data-id="${x.id}">Borrar</button></div></td></tr>`}).join('')||'<tr><td colspan="5">Sin clientes todavía.</td></tr>'}</tbody></table></div><div id="c-card" style="margin-top:16px"></div></div>`;
+  $('c-q').addEventListener('input',e=>{renderTab.q=e.target.value;const p=e.target.selectionStart;renderTab();$('c-q').focus();$('c-q').setSelectionRange(p,p)});
+  $('fc').addEventListener('submit',async e=>{e.preventDefault();const w=normWa($('c-wa').value);if(w.length<8){toast('Número no válido');return}if(D.clientes.some(x=>x.wa===w)){toast('Ese número ya está registrado');return}
+   D.clientes.unshift({id:uid(),nombre:$('c-nom').value.trim(),wa:w,sellos:1,canjes:0,visitas:[{fecha:hoy(),sede:$('c-sede').value}],creado:hoy()});if(await put('clientes',D.clientes[0]))toast('Cliente registrado');else D.clientes.shift();renderTab()});
+  T.querySelector('tbody').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const x=D.clientes.find(y=>y.id===b.dataset.id);if(!x)return;const a=b.dataset.a;
+   if(a==='sello'){x.sellos++;x.visitas.push({fecha:hoy(),sede:''});if(await put('clientes',x))toast(`${x.nombre}: ${x.sellos%c.premioSellos||c.premioSellos} de ${c.premioSellos}`)}
+   if(a==='canje'){x.canjes=(x.canjes||0)+1;if(await put('clientes',x))toast('Premio canjeado')}
+   if(a==='oferta'){const p=D.promos.find(y=>y.id===$('c-promo').value);if(!p){toast('Primero crea una promoción');return}
+    location.href=`https://wa.me/${x.wa}?text=${encodeURIComponent(`Hola ${x.nombre}, en ${c.marca} tenemos una oferta para ti: ${p.big} ${p.titulo}. ${p.detalle}${p.codigo?' Código: '+p.codigo+'.':''}${p.vence?' Válido hasta el '+fmtF(p.vence)+'.':''}`)}`;return}
+   if(a==='ver'){$('c-card').innerHTML=tarjetaHTML(x);drawQR($('c-card'));return}
+   if(a==='del'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='¿Seguro?';return}D.clientes=D.clientes.filter(y=>y!==x);await quitar('clientes',x.id)}
+   renderTab()})}
+
+ if(tabAct==='ajustes'){const base=location.href.split('#')[0];
+  T.innerHTML=`<form class="box" id="fa"><h3>Datos del negocio</h3><div class="f2">
+  <div><label for="a-marca">Marca</label><input id="a-marca" value="${esc(c.marca)}"></div><div><label for="a-wa">WhatsApp con código de país</label><input id="a-wa" value="${esc(c.wa)}"></div>
+  <div><label for="a-ps">Sellos para el premio</label><input id="a-ps" type="number" min="2" max="20" value="${esc(c.premioSellos)}"></div><div><label for="a-pt">Premio</label><input id="a-pt" value="${esc(c.premioTexto)}"></div>
+  <div><label for="a-un">Un sello por</label><input id="a-un" value="${esc(c.unidad)}"></div><div><label for="a-cup">Cupón de agradecimiento por opinar</label><input id="a-cup" value="${esc(c.cuponOpinion)}"></div></div>
+  <label for="a-lema">Frase de portada</label><textarea id="a-lema" rows="2">${esc(c.lema)}</textarea>
+  <h3 style="margin-top:20px">Foto de portada</h3><div class="thumbs" id="a-port">${c.portada?`<figure><img src="${esc(c.portada)}" alt=""><div><button type="button" class="del" id="a-port-del">Quitar</button></div></figure>`:'<span class="note">Sin foto elegida: se usa la primera foto de tus alojamientos.</span>'}</div><input type="file" accept="image/*" id="a-port-f" style="margin-top:8px" aria-label="Subir foto de portada">
+  <h3 style="margin-top:20px">Textos de la página</h3><div class="f2">${Object.keys(TXT_LBL).map(k=>`<div><label for="tx-${k}">${TXT_LBL[k]}</label><input id="tx-${k}" data-k="${k}" value="${esc((c.textos||{})[k]||TXT_DEF[k])}"></div>`).join('')}</div>
+  <label for="a-clave">Nueva contraseña del panel (déjala vacía para no cambiarla)</label><input id="a-clave" type="password" autocomplete="new-password">
+  <p><button>Guardar</button></p></form>
+  <div class="box"><h3>QR para imprimir</h3><p class="note">Pon el de la encuesta en cada habitación o en recepción. El enlace funcionará con tu dirección web definitiva cuando la publiquemos.</p>
+  <div class="row" style="gap:24px;align-items:start">${D.sedes.map(s=>`<div style="text-align:center"><div class="qr" data-qr="${esc(base+'#opina-'+s.id)}"></div><div class="note">Encuesta ${esc(s.nombre)}</div></div>`).join('')}<div style="text-align:center"><div class="qr" data-qr="${esc(base+'#mi-tarjeta')}"></div><div class="note">Mi tarjeta</div></div></div></div>
+  <div class="box"><h3>Copia de seguridad</h3><p class="note">Copia todos los datos para guardarlos o pasarlos a otra computadora.</p><div class="row"><button class="ghost" id="a-copy" type="button">Copiar datos</button><button class="ghost" id="a-paste" type="button">Pegar datos</button></div><textarea id="a-json" rows="3" placeholder="Pega aquí los datos copiados y pulsa Pegar datos" style="margin-top:10px"></textarea></div>`;
+  drawQR(T);
+  $('fa').addEventListener('submit',async e=>{e.preventDefault();Object.assign(c,{marca:$('a-marca').value.trim()||c.marca,wa:normWa($('a-wa').value)||c.wa,premioSellos:Math.max(2,+$('a-ps').value||10),premioTexto:$('a-pt').value.trim(),unidad:$('a-un').value.trim(),cuponOpinion:$('a-cup').value.trim().toUpperCase(),lema:$('a-lema').value.trim(),textos:Object.fromEntries([...T.querySelectorAll('[data-k]')].map(i=>[i.dataset.k,i.value.trim()]).filter(([k,v])=>v&&v!==TXT_DEF[k]))});if(sb&&$('a-clave').value){const{error}=await sb.auth.updateUser({password:$('a-clave').value});if(error){toast('Contraseña no cambiada: '+error.message);return}}else if($('a-clave').value)c.clave=$('a-clave').value;if(await putConfig())toast('Ajustes guardados');renderTab()});
+  $('a-port-f').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;toast('Subiendo foto…');try{c.portada=await subirFoto(f,'portada')}catch(er){toast('No se pudo subir la foto');return}if(await putConfig())toast('Portada cambiada');renderTab()});
+  $('a-port-del')?.addEventListener('click',async()=>{delete c.portada;await putConfig();renderTab()});
+  $('a-copy').addEventListener('click',async()=>{const s=JSON.stringify(D);try{await navigator.clipboard.writeText(s);toast('Datos copiados')}catch(e){$('a-json').value=s;$('a-json').select();toast('Copia el texto del cuadro')}});
+  $('a-paste').addEventListener('click',()=>{if(sb){toast('Pegar datos solo funciona en la vista previa');return}try{const n=JSON.parse($('a-json').value);if(!n.config||!n.sedes)throw 0;D=n;save();toast('Datos cargados');renderTab()}catch(e){toast('Los datos pegados no son válidos')}})}
+}
+
+async function subirFoto(file,sede){const url=await achicar(file);if(!sb)return url;
+ const bin=atob(url.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+ const path=`${sede}/${Date.now()}-${uid()}.jpg`;const{error}=await sb.storage.from('fotos').upload(path,new Blob([u8],{type:'image/jpeg'}),{contentType:'image/jpeg'});if(error)throw error;
+ return sb.storage.from('fotos').getPublicUrl(path).data.publicUrl}
+async function achicar(file){const url=URL.createObjectURL(file);const img=new Image();await new Promise((ok,ko)=>{img.onload=ok;img.onerror=ko;img.src=url});
+ const m=1000,k=Math.min(1,m/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);return cv.toDataURL('image/jpeg',.78)}
+
+/* ---------- Navegación ---------- */
+function route(){const h=location.hash.slice(1)||'inicio';let v=h;
+ if(h.startsWith('opina')){v='opina';const sid=h.split('-')[1];if(sid&&D.sedes.some(s=>s.id===sid))$('o-sede').value=sid;$('f-opina').hidden=false;$('o-gracias').hidden=true}
+ else if(h==='mi-tarjeta')v='tarjeta';else if(h==='panel')showPanel();
+ if(!$('v-'+v))v='inicio';
+ document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+ document.querySelectorAll('nav.top a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h&&a.id!=='logo'));
+ document.querySelectorAll('nav.top [aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
+ scrollTo(0,0)}
+addEventListener('hashchange',route);
+renderSitio();route();iniciarNube();
+}
+</script>
+</body>
+</html>
