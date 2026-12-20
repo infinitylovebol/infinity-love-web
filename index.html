@@ -6,16 +6,15 @@
 <title>Infinity Love Alojamientos</title>
 <meta name="claude:search" content="Sitio web de una cadena de alojamientos con portada publicitaria, galería de sedes con tarifas por hora y por noche, promociones con fecha de vencimiento y botón de reserva por WhatsApp. Incluye encuesta de satisfacción por QR, tarjeta de lealtad digital con sellos y un panel privado del dueño para fotos, promociones, opiniones y clientes. Tonos vino y rosa, tipografía elegante.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#1a0710);--ink:light-dark(#2a0a18,#fbe9ee);--soft:light-dark(#7a4a5c,#d9a9b9);
---wine:#5b0f2e;--wine2:light-dark(#7a1840,#8d1f4b);--blush:light-dark(#fbe3e9,#2c0d1b);--line:light-dark(#efd0d9,#4a1a2e);
---acc:#ff4f6d;--card:light-dark(#fff,#240b16);--ok:#1f9d63}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--navh:64px;
+--bg:#0d0508;--ink:#f6eaee;--soft:#b3939d;
+--wine:#1b0a11;--wine2:#3a1222;--blush:#1b0a11;--line:#33151f;
+--acc:#ff3d6a;--card:#170910;--ok:#1f9d63}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.05;margin:0 0 .4em}
 h1{font-size:clamp(36px,6vw,58px)}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:22px}
 a{color:inherit}
 .w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
@@ -41,7 +40,7 @@ nav.top .links a:hover{background:#ffffff22}
 /* hero */
 .hero{background:var(--wine);color:#fff;position:relative;overflow:hidden}
 .hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:40px 56px}
-.hero p.lead{font-size:19px;max-width:34em;color:#f9d6df}
+.hero p.lead,.bill p.lead{font-size:19px;max-width:34em;color:#f9d6df}
 .hero .deal{background:#fff;color:var(--wine);border-radius:20px;padding:18px 20px;margin:20px 0;max-width:30em}
 .hero .deal b{color:var(--acc);font-size:28px;font-family:"DM Serif Display",serif;font-weight:400;display:block;line-height:1.1}
 .hero .pic{aspect-ratio:4/3.4;border-radius:28px;overflow:hidden;background:#3d0820}
@@ -110,6 +109,51 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 .rate{display:flex;gap:6px}.rate button{background:var(--blush);color:var(--ink);font-size:22px;width:48px;padding:0}.rate button.on{background:var(--acc);color:#fff}
 .view{display:none}.view.on{display:block}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+
+/* ===== estilo plataforma de series ===== */
+button,.btn{border-radius:6px}
+nav.top{position:fixed;left:0;right:0;background:linear-gradient(#000d,#0000);transition:background .3s}
+nav.top.solid{background:#0d0508f2;box-shadow:0 2px 12px #0008}
+nav.top .logo{font:34px/1 "Bebas Neue",Impact,sans-serif;color:var(--acc);letter-spacing:.02em}
+.view:not(#v-inicio){padding-top:var(--navh)}
+.bill{position:relative;min-height:min(90vh,780px);display:flex;align-items:flex-end;overflow:hidden;background:#000}
+.bill-pic{position:absolute;inset:0}.bill-pic img,.bill-pic svg{width:100%;height:100%;object-fit:cover;display:block}
+.bill-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0508 0,#0d0508d9 28%,#0d050800 72%),linear-gradient(0deg,#0d0508 0,#0d050800 38%)}
+.bill-txt{position:relative;width:100%;padding-top:calc(var(--navh) + 40px);padding-bottom:56px}
+.bill-txt>*{max-width:600px}
+.bill h1{font-size:clamp(40px,7vw,76px);line-height:.98;margin-bottom:14px}
+.bill p.lead{font-size:clamp(16px,2vw,20px);color:#eadbe0;text-shadow:0 1px 8px #000}
+.bill .deal{background:#ffffff14;backdrop-filter:blur(6px);border-left:4px solid var(--acc);border-radius:6px;padding:12px 16px;margin:18px 0;color:#fff}
+.bill .deal b{display:block;font:800 30px/1.1 Manrope,sans-serif;color:var(--acc)}
+.btn.play{background:#fff;color:#111}.btn.play:hover{background:#ffffffcc}
+.btn.info{background:#6d6d6eb3;color:#fff}.btn.info:hover{background:#6d6d6e80}
+.etiqueta{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.12em;font-size:13px;color:#d8c2ca;margin-bottom:8px}
+.etiqueta i{font:24px/1 "Bebas Neue",sans-serif;font-style:normal;color:var(--acc);letter-spacing:0}
+.filas{position:relative;margin-top:-40px;padding-bottom:40px}
+.fila{margin:0 0 34px}
+.fila h3{font-size:clamp(18px,2.2vw,24px);margin:0 0 10px}
+.carril-w{position:relative}
+.carril{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 0 14px}
+.carril::-webkit-scrollbar{display:none}
+.tile{flex:0 0 clamp(230px,26vw,330px);scroll-snap-align:start;aspect-ratio:16/9;border-radius:6px;overflow:hidden;position:relative;background:var(--card);text-decoration:none;color:#fff;transition:transform .25s,box-shadow .25s;display:block}
+.tile:hover,.tile:focus-visible{transform:scale(1.05);box-shadow:0 10px 28px #000c;z-index:2}
+.tile>img,.tile>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .cap{position:absolute;inset:auto 0 0 0;padding:28px 12px 10px;background:linear-gradient(#0000,#000e)}
+.tile .cap strong{display:block;font-size:17px;line-height:1.2}.tile .cap span{font-size:13px;color:#e4cfd6}
+.tile .badge{position:absolute;top:8px;left:8px;background:var(--acc);color:#fff;font-weight:800;font-size:12px;padding:3px 8px;border-radius:4px}
+.tile.promo-t{background:linear-gradient(135deg,#5b0f2e,#ff3d6a);padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.tile.promo-t b{font:44px/1 "Bebas Neue",sans-serif;font-weight:400}
+.tile.rev-t{background:#1f0c14;padding:16px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line)}
+.tile.rev-t p{margin:0;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.flecha{position:absolute;top:8px;bottom:14px;width:44px;border-radius:0;padding:0;background:#0d0508b3;color:#fff;font-size:30px;z-index:3;opacity:0;transition:opacity .2s}
+.flecha.izq{left:0}.flecha.der{right:0}
+.carril-w:hover .flecha,.flecha:focus-visible{opacity:1}
+@media(hover:none){.flecha{display:none}}
+.promo{background:linear-gradient(135deg,#3a0f20,#7a1840);border-radius:8px}
+.sede{border-color:var(--line)}.sede .b h3{font-size:22px}
+footer{background:#0a0406;border-top:1px solid var(--line)}
+.card-l{background:linear-gradient(135deg,#5b0f2e,#ff3d6a)}
+.price strong,.score b,.kpi b,.promo .big{font-family:Manrope,sans-serif;font-weight:800}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{nav,footer,.noprint{display:none!important}}
 </style>
@@ -126,15 +170,21 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 
 <!-- ===== INICIO ===== -->
 <div class="view" id="v-inicio">
-  <header class="hero"><div class="w">
-    <div>
+  <header class="bill">
+    <div class="bill-pic" id="h-pic"></div>
+    <div class="w bill-txt">
+      <div class="etiqueta"><i>IL</i> ALOJAMIENTOS</div>
       <h1 id="h-marca">Infinity Love Alojamientos</h1>
       <p class="lead" id="h-lema">Cuatro alojamientos en La Paz y El Alto, por hora o por noche. Limpios, seguros y a buen precio.</p>
       <div class="deal" id="h-deal"></div>
-      <div class="cta"><a class="btn wa" id="h-wa" href="#" data-t="btnReservar">Reservar por WhatsApp</a><a class="btn ghost" href="#alojamientos" data-t="btnVer">Ver alojamientos</a></div>
+      <div class="cta"><a class="btn play" id="h-wa" href="#"><span aria-hidden="true">▶</span> <span data-t="btnReservar">Reservar por WhatsApp</span></a><a class="btn info" href="#alojamientos"><span aria-hidden="true">ⓘ</span> <span data-t="btnVer">Ver alojamientos</span></a></div>
     </div>
-    <div class="pic" id="h-pic"></div>
-  </div></header>
+  </header>
+  <div class="w filas">
+    <div class="fila"><h3 data-t="filaSedes">Nuestros alojamientos</h3><div class="carril-w"><div class="carril" id="r-sedes"></div></div></div>
+    <div class="fila"><h3 data-t="filaPromos">Promociones de la semana</h3><div class="carril-w"><div class="carril" id="r-promos"></div></div></div>
+    <div class="fila" id="f-revs"><h3 data-t="filaOpis">Lo que dicen nuestros huéspedes</h3><div class="carril-w"><div class="carril" id="r-revs"></div></div></div>
+  </div>
   <section class="alt"><div class="w two">
     <div>
       <h2 data-t="lealTitulo">Tarjeta de lealtad</h2>
@@ -305,7 +355,7 @@ const prom=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 
 /* ---------- SITIO ---------- */
 const TXT_DEF={};document.querySelectorAll('[data-t]').forEach(e=>TXT_DEF[e.dataset.t]=e.textContent);
-const TXT_LBL={btnReservar:'Botón de reserva (portada)',btnVer:'Botón ver alojamientos',lealTitulo:'Título tarjeta de lealtad (portada)',alojTitulo:'Título de Alojamientos',alojSub:'Texto de Alojamientos',promoTitulo:'Título de Promociones',promoSub:'Texto de Promociones',opiTitulo:'Título de Opiniones',btnOpinar:'Botón dejar opinión',encTitulo:'Título de la encuesta',encSub:'Texto de la encuesta',tarjTitulo:'Título de Mi tarjeta',pie:'Texto del pie de página'};
+const TXT_LBL={btnReservar:'Botón de reserva (portada)',filaSedes:'Fila de alojamientos (inicio)',filaPromos:'Fila de promociones (inicio)',filaOpis:'Fila de opiniones (inicio)',btnVer:'Botón ver alojamientos',lealTitulo:'Título tarjeta de lealtad (portada)',alojTitulo:'Título de Alojamientos',alojSub:'Texto de Alojamientos',promoTitulo:'Título de Promociones',promoSub:'Texto de Promociones',opiTitulo:'Título de Opiniones',btnOpinar:'Botón dejar opinión',encTitulo:'Título de la encuesta',encSub:'Texto de la encuesta',tarjTitulo:'Título de Mi tarjeta',pie:'Texto del pie de página'};
 function renderSitio(){
  const c=D.config;const tx=c.textos||{};
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tx[e.dataset.t]||TXT_DEF[e.dataset.t]);
@@ -318,7 +368,11 @@ function renderSitio(){
  $('h-deal').innerHTML=top?`<b>${esc(top.big)}</b>${esc(top.titulo)}. ${esc(top.detalle)}${top.vence?` <span class="note">Hasta el ${esc(fmtF(top.vence))}.</span>`:''}`:'<b>Desde Bs 10</b>la hora, en cualquiera de nuestras cuatro sedes.';
  const sedes=[...D.sedes].sort((a,b)=>a.orden-b.orden);
  const portada=c.portada||sedes.flatMap(s=>s.fotos)[0];
- $('h-pic').innerHTML=portada?`<img src="${esc(portada)}" alt="Habitación">`:ART();
+ $('h-pic').innerHTML=portada?`<img src="${esc(portada)}" alt="">`:ART();
+ $('r-sedes').innerHTML=sedes.map(s=>`<a class="tile" href="#alojamientos">${s.fotos[0]?`<img src="${esc(s.fotos[0])}" alt="" loading="lazy">`:ART()}<span class="badge">Desde Bs ${esc(s.hora)}</span><div class="cap"><strong>${esc(s.nombre)}</strong><span>${esc(s.zona)}</span></div></a>`).join('');
+ $('r-promos').innerHTML=vigentes().map(p=>`<a class="tile promo-t" href="${esc(waLink(`Hola, quiero usar la promoción "${p.titulo}"${p.codigo?' código '+p.codigo:''}.`))}"><b>${esc(p.big)}</b><div><strong>${esc(p.titulo)}</strong><div style="font-size:13px">${esc(sedeN(p.sede))}${p.vence?' · hasta el '+esc(fmtF(p.vence)):''}</div></div></a>`).join('')||'<p class="note">Pronto habrá nuevas promociones.</p>';
+ const dst=D.opiniones.filter(o=>o.destacada);$('f-revs').hidden=!dst.length;
+ $('r-revs').innerHTML=dst.map(o=>`<a class="tile rev-t" href="#opiniones"><span class="stars">${stars(o.nota)}</span><p>${esc(o.comentario)}</p><span class="note">${esc(o.nombre||'Huésped')} · ${esc(sedeN(o.sede))}</span></a>`).join('');
  $('sedes').innerHTML=sedes.map(s=>`<article class="sede">
   <div class="gal" tabindex="0" aria-label="Fotos de ${esc(s.nombre)}">${s.fotos.length?s.fotos.map(f=>`<img src="${esc(f)}" alt="${esc(s.nombre)}" loading="lazy">`).join(''):ART(s.zona)}</div>
   <div class="b"><h3>${esc(s.nombre)}</h3><div class="note">${esc(s.direccion)}</div>
@@ -476,7 +530,14 @@ function route(){const h=location.hash.slice(1)||'inicio';let v=h;
  document.querySelectorAll('nav.top [aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
  scrollTo(0,0)}
 addEventListener('hashchange',route);
-renderSitio();route();iniciarNube();
+document.querySelectorAll('.carril-w').forEach(w=>{const c=w.querySelector('.carril');
+ for(const[d,cl,t]of[[-1,'izq','‹'],[1,'der','›']]){const b=document.createElement('button');b.className='flecha '+cl;b.type='button';b.textContent=t;b.setAttribute('aria-label',d<0?'Anteriores':'Siguientes');b.addEventListener('click',()=>c.scrollBy({left:d*c.clientWidth*.9,behavior:'smooth'}));w.appendChild(b)}
+ c.tabIndex=0;c.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();c.scrollBy({left:(e.key==='ArrowRight'?1:-1)*c.clientWidth*.9,behavior:'smooth'})}})});
+const nav=document.querySelector('nav.top');
+const navSolid=()=>nav.classList.toggle('solid',scrollY>40||!$('v-inicio').classList.contains('on'));
+addEventListener('scroll',navSolid,{passive:true});addEventListener('hashchange',navSolid);
+const navObs=new ResizeObserver(()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px'));navObs.observe(nav);
+renderSitio();route();navSolid();iniciarNube();
 }
 </script>
 </body>
