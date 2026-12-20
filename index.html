@@ -157,6 +157,19 @@ nav.top .logo{line-height:0}
 footer{background:#0a0406;border-top:1px solid var(--line)}
 .card-l{background:linear-gradient(135deg,#5b0f2e,#ff3d6a)}
 .price strong,.score b,.kpi b,.promo .big{font-family:Manrope,sans-serif;font-weight:800}
+.burger{display:none;background:#ffffff1f;color:#fff;padding:8px 14px;min-height:40px}
+@media(max-width:860px){.burger{display:inline-flex;margin-left:auto}nav.top .links{display:none;order:3;width:100%;flex-direction:column;padding:6px 0 12px}nav.top.open .links{display:flex}nav.top .links a{padding:12px 10px;font-size:16px;border-bottom:1px solid #ffffff14}nav.top.open{background:#0d0508f7}nav.top .logo{margin-right:0}}
+.bill h1{font-size:clamp(28px,4.4vw,48px)}
+.bill .deal{display:inline-flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:8px 14px}.bill .deal b{display:inline;font-size:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 22px}.chips button{background:#ffffff14;color:var(--ink)}.chips button[aria-selected=true]{background:var(--acc);color:#fff}
+.est{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-bottom:24px}
+.est .box{margin:0}.wifi b{display:block;font-size:26px;word-break:break-all}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.prod{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.prod div{flex:1}.prod .q{display:flex;align-items:center;gap:6px}.prod .q button{width:40px;min-height:40px;padding:0;font-size:20px}.prod .q span{min-width:20px;text-align:center;font-weight:800}
+.pedido{position:sticky;bottom:0;background:#0d0508f5;border-top:1px solid var(--line);padding:10px 0;z-index:15}.pedido .w{gap:10px}.pedido input{flex:1 1 140px;width:auto}.pedido span{font-weight:800}
+.deco .precio{font:800 26px Manrope,sans-serif;color:var(--acc)}.deco ul{margin:4px 0;padding-left:20px}.deco li::marker{content:"✓ ";color:var(--acc)}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(480px,92vw);padding:20px}dialog::backdrop{background:#000b}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{nav,footer,.noprint{display:none!important}}
 </style>
@@ -165,8 +178,9 @@ footer{background:#0a0406;border-top:1px solid var(--line)}
 <body>
 <nav class="top"><div class="w">
   <a class="logo" href="#inicio" id="logo"><img src="logo.png" alt="Infinity Love" width="510" height="420"></a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menú ☰</button>
   <div class="links" id="menu">
-    <a href="#inicio">Inicio</a><a href="#alojamientos">Alojamientos</a><a href="#promociones">Promociones</a><a href="#opiniones">Opiniones</a><a href="#mi-tarjeta">Mi tarjeta</a>
+    <a href="#inicio">Inicio</a><a href="#alojamientos">Alojamientos</a><a href="#decoracion">Decoración</a><a href="#promociones">Promociones</a><a href="#mi-estadia">Mi estadía</a><a href="#opiniones">Opiniones</a><a href="#mi-tarjeta">Mi tarjeta</a>
   </div>
   <a class="gear" href="#panel" aria-label="Administrar la página" title="Administrar la página"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></a>
 </div></nav>
@@ -185,6 +199,7 @@ footer{background:#0a0406;border-top:1px solid var(--line)}
   </header>
   <div class="w filas">
     <div class="fila"><h3 data-t="filaSedes">Nuestros alojamientos</h3><div class="carril-w"><div class="carril" id="r-sedes"></div></div></div>
+    <div class="fila"><h3 data-t="filaDeco">Decoraciones para sorprender</h3><div class="carril-w"><div class="carril" id="r-deco"></div></div></div>
     <div class="fila"><h3 data-t="filaPromos">Promociones de la semana</h3><div class="carril-w"><div class="carril" id="r-promos"></div></div></div>
     <div class="fila" id="f-revs"><h3 data-t="filaOpis">Lo que dicen nuestros huéspedes</h3><div class="carril-w"><div class="carril" id="r-revs"></div></div></div>
   </div>
@@ -215,6 +230,30 @@ footer{background:#0a0406;border-top:1px solid var(--line)}
   <p class="sub" data-t="promoSub">Muestra el código al llegar o menciónalo por WhatsApp.</p>
   <div class="promos" id="promos"></div>
 </div></section></div>
+
+<!-- ===== DECORACIÓN ===== -->
+<div class="view" id="v-decoracion"><section><div class="w">
+  <h2 data-t="decoTitulo">Paquetes de decoración</h2>
+  <p class="sub" data-t="decoSub">Elige un paquete y lo dejamos listo en tu habitación antes de que llegues.</p>
+  <div class="grid" id="decos"></div>
+</div></section></div>
+<dialog id="dlg-deco"><form method="dialog" id="f-deco">
+  <h3 id="dd-tit">Reservar decoración</h3>
+  <label for="dd-sede">Sede</label><select id="dd-sede"></select>
+  <div class="f2"><div><label for="dd-fecha">Fecha</label><input id="dd-fecha" type="date"></div><div><label for="dd-hora">Hora de llegada</label><input id="dd-hora" type="time"></div></div>
+  <label for="dd-nota">Detalle (nombre, color favorito, etc.)</label><textarea id="dd-nota" rows="2" maxlength="200"></textarea>
+  <p class="row"><button type="submit" value="ok" class="wa">Reservar por WhatsApp</button><button type="submit" value="no" class="ghost">Cancelar</button></p>
+</form></dialog>
+
+<!-- ===== MI ESTADÍA ===== -->
+<div class="view" id="v-estadia"><section><div class="w">
+  <h2 data-t="estTitulo">Mi estadía</h2>
+  <p class="sub" data-t="estSub">Elige tu sede para ver el WiFi, pedir algo a la habitación o comprar productos.</p>
+  <div class="chips" id="e-sedes" role="tablist" aria-label="Sede"></div>
+  <div id="e-body"></div>
+</div></section>
+<div class="pedido" id="e-bar" hidden><div class="w row"><span id="e-tot"></span><input id="e-hab" placeholder="N° de habitación" aria-label="Número de habitación" maxlength="10"><a class="btn wa" id="e-pedir" href="#">Pedir por WhatsApp</a></div></div>
+</div>
 
 <!-- ===== OPINIONES ===== -->
 <div class="view" id="v-opiniones"><section><div class="w">
@@ -301,8 +340,15 @@ const SEED={
   {id:'p2',titulo:'Estadía larga',detalle:'Desde 3 noches seguidas, la tercera a mitad de precio.',big:'3ra noche -50%',sede:'todas',vence:'',codigo:'',activa:true,tipo:'larga'},
   {id:'p3',titulo:'Vuelve pronto',detalle:'Cupón para tu próxima visita dentro de 30 días.',big:'Bs 10 menos',sede:'il4',vence:'',codigo:'VUELVE10',activa:true,tipo:'cupon'}
  ],
- opiniones:[],clientes:[]
+ opiniones:[],clientes:[],
+ decoraciones:[
+  {id:'d1',nombre:'Romántico',precio:150,detalle:'Para una noche especial en pareja.',incluye:['Pétalos de rosa en la cama','Globos de corazón','Velas LED'],fotos:[],activo:true,orden:1},
+  {id:'d2',nombre:'Aniversario',precio:250,detalle:'Celebra sus años juntos con todo el detalle.',incluye:['Pétalos y corazón en la cama','Globos metálicos con número','Velas LED','Letrero Te amo'],fotos:[],activo:true,orden:2},
+  {id:'d3',nombre:'Cumpleaños',precio:200,detalle:'Sorprende a esa persona en su día.',incluye:['Globos de colores','Letrero Feliz cumpleaños','Pétalos en la cama'],fotos:[],activo:true,orden:3},
+  {id:'d4',nombre:'Propuesta',precio:400,detalle:'Todo listo para la gran pregunta.',incluye:['Camino de pétalos','Globos y cortina de luces','Letrero Cásate conmigo','Velas LED'],fotos:[],activo:true,orden:4}],
+ productos:[['pr1','Refresco personal',8,'Bebidas'],['pr2','Agua mineral',6,'Bebidas'],['pr3','Jugo',8,'Bebidas'],['pr4','Papas fritas',7,'Snacks'],['pr5','Galletas',5,'Snacks'],['pr6','Chocolate',6,'Snacks'],['pr7','Kit de aseo',10,'Otros'],['pr8','Toalla extra',5,'Otros']].map(([id,nombre,precio,categoria],i)=>({id,nombre,precio,categoria,sede:'todas',activo:true,orden:i+1}))
 };
+SEED.sedes.forEach(s=>Object.assign(s,{wifi_red:'',wifi_clave:'',servicio:'Escríbenos por WhatsApp con tu número de habitación y te llevamos lo que necesites.'}));
 const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 SEED.promos[0].vence=addDays(30);SEED.promos[2].vence=addDays(60);
 
@@ -310,6 +356,7 @@ SEED.promos[0].vence=addDays(30);SEED.promos[2].vence=addDays(60);
 let D;
 try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!D||!D.config)D=structuredClone(SEED);
+D.decoraciones??=structuredClone(SEED.decoraciones);D.productos??=structuredClone(SEED.productos);
 const save=()=>{if(!sb)try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('No se pudo guardar: memoria del navegador llena')}renderSitio()};
 
 /* ---------- Base de datos en la nube (Supabase). Si no responde, la página funciona en modo vista previa. ---------- */
@@ -331,6 +378,9 @@ async function cargar(){
  D.sedes=s.data.map(x=>({...x,servicios:x.servicios||[],fotos:x.fotos||[]}));
  D.promos=p.data.map(x=>({...x,vence:x.vence||'',codigo:x.codigo||''}));
  D.resumen=r.data;
+ const[dc,pr]=await Promise.all([q('decoraciones').order('orden'),q('productos').order('orden')]);
+ if(!dc.error)D.decoraciones=dc.data.map(x=>({...x,incluye:x.incluye||[],fotos:x.fotos||[]}));
+ if(!pr.error)D.productos=pr.data;
  const o=await q('opiniones').order('creado',{ascending:false}).limit(admin?1000:12);D.opiniones=o.data||[];
  if(admin){const k=await q('clientes').order('creado',{ascending:false});D.clientes=k.data||[]}else D.clientes=[];
 }
@@ -358,7 +408,7 @@ const prom=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 
 /* ---------- SITIO ---------- */
 const TXT_DEF={};document.querySelectorAll('[data-t]').forEach(e=>TXT_DEF[e.dataset.t]=e.textContent);
-const TXT_LBL={btnReservar:'Botón de reserva (portada)',filaSedes:'Fila de alojamientos (inicio)',filaPromos:'Fila de promociones (inicio)',filaOpis:'Fila de opiniones (inicio)',btnVer:'Botón ver alojamientos',lealTitulo:'Título tarjeta de lealtad (portada)',alojTitulo:'Título de Alojamientos',alojSub:'Texto de Alojamientos',promoTitulo:'Título de Promociones',promoSub:'Texto de Promociones',opiTitulo:'Título de Opiniones',btnOpinar:'Botón dejar opinión',encTitulo:'Título de la encuesta',encSub:'Texto de la encuesta',tarjTitulo:'Título de Mi tarjeta',pie:'Texto del pie de página'};
+const TXT_LBL={btnReservar:'Botón de reserva (portada)',filaSedes:'Fila de alojamientos (inicio)',filaDeco:'Fila de decoraciones (inicio)',filaPromos:'Fila de promociones (inicio)',decoTitulo:'Título de Decoración',decoSub:'Texto de Decoración',estTitulo:'Título de Mi estadía',estSub:'Texto de Mi estadía',filaOpis:'Fila de opiniones (inicio)',btnVer:'Botón ver alojamientos',lealTitulo:'Título tarjeta de lealtad (portada)',alojTitulo:'Título de Alojamientos',alojSub:'Texto de Alojamientos',promoTitulo:'Título de Promociones',promoSub:'Texto de Promociones',opiTitulo:'Título de Opiniones',btnOpinar:'Botón dejar opinión',encTitulo:'Título de la encuesta',encSub:'Texto de la encuesta',tarjTitulo:'Título de Mi tarjeta',pie:'Texto del pie de página'};
 function renderSitio(){
  const c=D.config;const tx=c.textos||{};
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tx[e.dataset.t]||TXT_DEF[e.dataset.t]);
@@ -368,11 +418,16 @@ function renderSitio(){
  $('h-wa').href=waLink(`Hola ${c.marca}, quiero reservar una habitación.`);
  $('f-tel').textContent='WhatsApp: +'+c.wa;
  const v=vigentes();const top=v[0];
- $('h-deal').innerHTML=top?`<b>${esc(top.big)}</b>${esc(top.titulo)}. ${esc(top.detalle)}${top.vence?` <span class="note">Hasta el ${esc(fmtF(top.vence))}.</span>`:''}`:'<b>Desde Bs 10</b>la hora, en cualquiera de nuestras cuatro sedes.';
+ $('h-deal').innerHTML=top?`<b>${esc(top.big)}</b><span>${esc(top.titulo)}</span>${top.vence?`<span class="note">hasta el ${esc(fmtF(top.vence))}</span>`:''}`:'<b>Desde Bs 10</b>la hora, en cualquiera de nuestras cuatro sedes.';
  const sedes=[...D.sedes].sort((a,b)=>a.orden-b.orden);
  const portada=c.portada||sedes.flatMap(s=>s.fotos)[0];
  $('h-pic').innerHTML=portada?`<img src="${esc(portada)}" alt="">`:ART();
  $('r-sedes').innerHTML=sedes.map(s=>`<a class="tile" href="#alojamientos">${s.fotos[0]?`<img src="${esc(s.fotos[0])}" alt="" loading="lazy">`:ART()}<span class="badge">Desde Bs ${esc(s.hora)}</span><div class="cap"><strong>${esc(s.nombre)}</strong><span>${esc(s.zona)}</span></div></a>`).join('');
+ const decos=D.decoraciones.filter(d=>d.activo).sort((a,b)=>a.orden-b.orden);
+ $('r-deco').innerHTML=decos.map(d=>`<a class="tile" href="#decoracion">${d.fotos[0]?`<img src="${esc(d.fotos[0])}" alt="" loading="lazy">`:ART()}<span class="badge">Bs ${esc(d.precio)}</span><div class="cap"><strong>${esc(d.nombre)}</strong><span>${esc(d.detalle)}</span></div></a>`).join('')||'<p class="note">Pronto publicaremos paquetes.</p>';
+ $('decos').innerHTML=decos.map(d=>`<article class="sede deco"><div class="gal" tabindex="0" aria-label="Fotos de ${esc(d.nombre)}">${d.fotos.length?d.fotos.map(f=>`<img src="${esc(f)}" alt="" loading="lazy">`).join(''):ART(d.nombre)}</div><div class="b"><h3>${esc(d.nombre)}</h3><span class="precio">Bs ${esc(d.precio)}</span><p style="margin:0">${esc(d.detalle)}</p><ul>${d.incluye.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="acts"><button type="button" class="wa" data-deco="${esc(d.id)}">Reservar este paquete</button></div></div></article>`).join('')||'<p>Pronto publicaremos paquetes de decoración.</p>';
+ $('dd-sede').innerHTML=sedes.map(s=>`<option value="${esc(s.id)}">${esc(s.nombre)} · ${esc(s.zona)}</option>`).join('');
+ renderEstadia();
  $('r-promos').innerHTML=vigentes().map(p=>`<a class="tile promo-t" href="${esc(waLink(`Hola, quiero usar la promoción "${p.titulo}"${p.codigo?' código '+p.codigo:''}.`))}"><b>${esc(p.big)}</b><div><strong>${esc(p.titulo)}</strong><div style="font-size:13px">${esc(sedeN(p.sede))}${p.vence?' · hasta el '+esc(fmtF(p.vence)):''}</div></div></a>`).join('')||'<p class="note">Pronto habrá nuevas promociones.</p>';
  const dst=D.opiniones.filter(o=>o.destacada);$('f-revs').hidden=!dst.length;
  $('r-revs').innerHTML=dst.map(o=>`<a class="tile rev-t" href="#opiniones"><span class="stars">${stars(o.nota)}</span><p>${esc(o.comentario)}</p><span class="note">${esc(o.nombre||'Huésped')} · ${esc(sedeN(o.sede))}</span></a>`).join('');
@@ -393,6 +448,36 @@ function renderSitio(){
  $('demo-stamps').innerHTML=Array.from({length:c.premioSellos},(_,i)=>`<i class="${i<6?'on':''}">${i<6?'♥':i+1}</i>`).join('');
  $('o-sede').innerHTML=sedes.map(s=>`<option value="${esc(s.id)}">${esc(s.nombre)} · ${esc(s.zona)}</option>`).join('');
 }
+
+/* ---------- Decoración ---------- */
+let decoSel=null;
+$('decos').addEventListener('click',e=>{const b=e.target.closest('[data-deco]');if(!b)return;decoSel=D.decoraciones.find(d=>d.id===b.dataset.deco);$('dd-tit').textContent='Reservar: '+decoSel.nombre+' (Bs '+decoSel.precio+')';$('dd-fecha').min=hoy();$('dlg-deco').showModal()});
+$('dlg-deco').addEventListener('close',()=>{if($('dlg-deco').returnValue!=='ok'||!decoSel)return;const s=D.sedes.find(x=>x.id===$('dd-sede').value);
+ const t=`Hola, quiero reservar la decoración "${decoSel.nombre}" (Bs ${decoSel.precio}) en ${s?.nombre||''}${$('dd-fecha').value?' para el '+fmtF($('dd-fecha').value):''}${$('dd-hora').value?' a las '+$('dd-hora').value:''}.${$('dd-nota').value.trim()?' Detalle: '+$('dd-nota').value.trim():''}`;
+ location.href=waLink(t)});
+
+/* ---------- Mi estadía ---------- */
+let eSede=null;const carrito={};
+function renderEstadia(){const sedes=[...D.sedes].sort((a,b)=>a.orden-b.orden);if(!sedes.some(s=>s.id===eSede))eSede=null;
+ $('e-sedes').innerHTML=sedes.map(s=>`<button type="button" role="tab" data-s="${esc(s.id)}" aria-selected="${s.id===eSede}">${esc(s.nombre)}</button>`).join('');
+ const s=sedes.find(x=>x.id===eSede);if(!s){$('e-body').innerHTML='<p class="note">Toca tu sede arriba. Si escaneaste el QR de tu habitación, ya viene elegida.</p>';$('e-bar').hidden=true;return}
+ const ps=D.productos.filter(p=>p.activo&&(p.sede==='todas'||p.sede===s.id)).sort((a,b)=>a.orden-b.orden);const cats=[...new Set(ps.map(p=>p.categoria||'Otros'))];
+ $('e-body').innerHTML=`<div class="est"><div class="box wifi"><h3>WiFi</h3>${s.wifi_clave?`<span class="note">Red</span><b>${esc(s.wifi_red||'—')}</b><span class="note">Contraseña</span><b>${esc(s.wifi_clave)}</b><p><button type="button" class="ghost sm" id="e-copy">Copiar contraseña</button></p>`:'<p>Pide la contraseña en recepción.</p>'}</div>
+ <div class="box"><h3>Servicio a la habitación</h3><p>${esc(s.servicio||'Escríbenos por WhatsApp y te atendemos.')}</p><a class="btn wa" href="${esc(waLink(`Hola, estoy en ${s.nombre}, habitación ___. Necesito: `))}">Escribir a recepción</a></div>
+ <div class="box"><h3>Más para tu visita</h3><p class="row"><a class="btn ghost" href="#decoracion">Decoraciones</a><a class="btn ghost" href="#opina-${esc(s.id)}">Dejar mi opinión</a><a class="btn ghost" href="#mi-tarjeta">Mi tarjeta</a></p></div></div>
+ ${cats.map(c=>`<h3>${esc(c)}</h3><div class="prods" style="margin-bottom:20px">${ps.filter(p=>(p.categoria||'Otros')===c).map(p=>`<div class="prod"><div><strong>${esc(p.nombre)}</strong><br><span class="note">Bs ${esc(p.precio)}</span></div><div class="q"><button type="button" class="ghost" data-p="${esc(p.id)}" data-d="-1" aria-label="Quitar ${esc(p.nombre)}">−</button><span id="q-${esc(p.id)}">${carrito[p.id]||0}</span><button type="button" data-p="${esc(p.id)}" data-d="1" aria-label="Agregar ${esc(p.nombre)}">+</button></div></div>`).join('')}</div>`).join('')||'<p class="note">Pronto tendremos productos para pedir.</p>'}`;
+ $('e-copy')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(s.wifi_clave);toast('Contraseña copiada')}catch(e){toast('Mantén presionada la contraseña para copiarla')}});
+ totalPedido()}
+function totalPedido(){const s=D.sedes.find(x=>x.id===eSede);const items=Object.entries(carrito).filter(([,n])=>n>0).map(([id,n])=>({p:D.productos.find(x=>x.id===id),n})).filter(x=>x.p);
+ const tot=items.reduce((a,x)=>a+x.n*x.p.precio,0),cant=items.reduce((a,x)=>a+x.n,0);$('e-bar').hidden=!cant;if(!cant)return;
+ $('e-tot').textContent=`${cant} producto${cant>1?'s':''} · Bs ${tot}`;
+ $('e-pedir').href=waLink(`Hola, pedido para ${s?.nombre||''}, habitación ${$('e-hab').value.trim()||'___'}:\n${items.map(x=>`- ${x.n} x ${x.p.nombre} (Bs ${x.n*x.p.precio})`).join('\n')}\nTotal: Bs ${tot}`)}
+$('e-sedes').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;eSede=b.dataset.s;for(const k in carrito)delete carrito[k];renderEstadia()});
+$('e-body').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const id=b.dataset.p;carrito[id]=Math.max(0,(carrito[id]||0)+ +b.dataset.d);$('q-'+id).textContent=carrito[id];totalPedido()});
+$('e-hab').addEventListener('input',totalPedido);
+$('e-pedir').addEventListener('click',e=>{if(!$('e-hab').value.trim()){e.preventDefault();$('e-hab').focus();toast('Escribe tu número de habitación')}});
+$('burger').addEventListener('click',()=>{const n=document.querySelector('nav.top');$('burger').setAttribute('aria-expanded',n.classList.toggle('open'))});
+$('menu').addEventListener('click',e=>{if(e.target.closest('a')){document.querySelector('nav.top').classList.remove('open');$('burger').setAttribute('aria-expanded','false')}});
 
 /* ---------- Encuesta ---------- */
 const voto={nota:0,limpieza:0,atencion:0};
@@ -429,10 +514,10 @@ $('registro').addEventListener('click',async()=>{const email=$('email').value.tr
  const{error}=await sb.auth.signUp({email,password:pw,options:{emailRedirectTo:location.href.split('#')[0]+'#panel'}});
  $('login-msg').textContent=error?'No se pudo crear: '+error.message:'Listo. Revisa tu correo, confirma la cuenta y luego entra aquí.'});
 $('salir').addEventListener('click',async()=>{if(sb){await sb.auth.signOut();admin=false;await cargar();renderSitio()}logged=false;try{sessionStorage.removeItem(KEY+'-in')}catch(e){}showPanel()});
-const TABS=[['resumen','Resumen'],['promos','Promociones'],['sedes','Alojamientos y fotos'],['opis','Opiniones'],['clientes','Clientes y lealtad'],['ajustes','Página, ajustes y QR']];
+const TABS=[['resumen','Resumen'],['promos','Promociones'],['sedes','Alojamientos y fotos'],['deco','Decoración'],['estadia','Mi estadía y productos'],['opis','Opiniones'],['clientes','Clientes y lealtad'],['ajustes','Página, ajustes y QR']];
 function showPanel(){$('login').hidden=logged;$('adm').hidden=!logged;if(!logged)return;
- $('tabs').innerHTML=TABS.map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${k===tabAct}">${t}</button>`).join('');renderTab()}
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tabAct=b.dataset.t;showPanel()});
+ $('tabs').innerHTML=TABS.map(([k,t])=>`<button role="tab" data-tab="${k}" aria-selected="${k===tabAct}">${t}</button>`).join('');renderTab()}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tabAct=b.dataset.tab;showPanel()});
 
 const sedeOpts=(sel,todas)=>(todas?`<option value="todas">Todas las sedes</option>`:'')+D.sedes.map(s=>`<option value="${esc(s.id)}" ${s.id===sel?'selected':''}>${esc(s.nombre)}</option>`).join('');
 function renderTab(){const T=$('tab');const c=D.config;
@@ -475,6 +560,33 @@ function renderTab(){const T=$('tab');const c=D.config;
    f.querySelector('.thumbs').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,F=s.fotos;
     if(b.dataset.f==='del')F.splice(i,1);else{const j=b.dataset.f==='up'?i-1:i+1;if(j<0||j>=F.length)return;[F[i],F[j]]=[F[j],F[i]]}await put('sedes',s);renderTab()})})}
 
+ if(tabAct==='deco'){const L=[...D.decoraciones].sort((a,b)=>a.orden-b.orden);
+  T.innerHTML=`<p><button type="button" id="dn">+ Nuevo paquete</button></p>`+L.map(d=>`<form class="box" data-id="${esc(d.id)}"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(d.nombre)}</h3><span class="pill ${d.activo?'on':''}">${d.activo?'Visible':'Oculto'}</span></div><div class="f2">
+  <div><label>Nombre</label><input name="nombre" value="${esc(d.nombre)}"></div><div><label>Precio (Bs)</label><input name="precio" type="number" min="0" value="${esc(d.precio)}"></div><div><label>Orden</label><input name="orden" type="number" value="${esc(d.orden)}"></div>
+  <div><label>Mostrar en la web</label><select name="activo"><option value="1" ${d.activo?'selected':''}>Sí</option><option value="0" ${d.activo?'':'selected'}>No</option></select></div></div>
+  <label>Descripción corta</label><input name="detalle" value="${esc(d.detalle)}">
+  <label>Qué incluye (uno por línea)</label><textarea name="incluye" rows="4">${esc(d.incluye.join('\n'))}</textarea>
+  <label>Fotos</label><div class="thumbs">${d.fotos.map((f,i)=>`<figure><img src="${esc(f)}" alt=""><div><button type="button" class="del" data-i="${i}" aria-label="Quitar foto">✕</button></div></figure>`).join('')||'<span class="note">Sin fotos todavía.</span>'}</div>
+  <input type="file" accept="image/*" multiple style="margin-top:10px" aria-label="Subir fotos">
+  <p class="row"><button>Guardar</button><button type="button" class="del" data-del="1">Borrar paquete</button></p></form>`).join('');
+  $('dn').addEventListener('click',async()=>{const d={id:uid(),nombre:'Nuevo paquete',precio:0,detalle:'',incluye:[],fotos:[],activo:false,orden:D.decoraciones.length+1};D.decoraciones.push(d);if(!await put('decoraciones',d))D.decoraciones.pop();renderTab()});
+  T.querySelectorAll('form').forEach(f=>{const d=D.decoraciones.find(x=>x.id===f.dataset.id);
+   f.addEventListener('submit',async e=>{e.preventDefault();const g=n=>f.elements[n].value.trim();Object.assign(d,{nombre:g('nombre'),precio:+g('precio'),orden:+g('orden'),activo:g('activo')==='1',detalle:g('detalle'),incluye:g('incluye').split('\n').map(x=>x.trim()).filter(Boolean)});if(await put('decoraciones',d))toast('Paquete guardado');renderTab()});
+   f.querySelector('input[type=file]').addEventListener('change',async e=>{toast('Subiendo fotos…');try{for(const file of e.target.files)d.fotos.push(await subirFoto(file,'deco'))}catch(er){toast('No se pudo subir una foto')}if(await put('decoraciones',d))toast('Fotos agregadas');renderTab()});
+   f.addEventListener('click',async e=>{const b=e.target.closest('button[type=button]');if(!b)return;
+    if(b.dataset.i!==undefined){d.fotos.splice(+b.dataset.i,1);await put('decoraciones',d);renderTab()}
+    if(b.dataset.del){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='¿Seguro?';return}D.decoraciones=D.decoraciones.filter(x=>x!==d);await quitar('decoraciones',d.id);renderTab()}})})}
+
+ if(tabAct==='estadia'){const sed=[...D.sedes].sort((a,b)=>a.orden-b.orden);const P=[...D.productos].sort((a,b)=>a.orden-b.orden);
+  T.innerHTML=`<div class="box"><h3>WiFi y servicio a la habitación por sede</h3><p class="note">Los clientes lo ven en "Mi estadía" al escanear el QR de su habitación. El QR de cada sede está en "Página, ajustes y QR".</p>${sed.map(s=>`<form class="f2" data-id="${esc(s.id)}" style="padding:12px 0;border-bottom:1px solid var(--line)"><div><label>${esc(s.nombre)} · nombre de la red</label><input name="wifi_red" value="${esc(s.wifi_red||'')}"></div><div><label>Contraseña del WiFi</label><input name="wifi_clave" value="${esc(s.wifi_clave||'')}"></div><div style="grid-column:1/-1"><label>Mensaje de servicio a la habitación</label><input name="servicio" value="${esc(s.servicio||'')}"></div><div><button>Guardar ${esc(s.nombre)}</button></div></form>`).join('')}</div>
+  <form class="box" id="fpr"><h3>Nuevo producto</h3><div class="f2"><div><label for="pr-n">Nombre</label><input id="pr-n" required maxlength="40"></div><div><label for="pr-p">Precio (Bs)</label><input id="pr-p" type="number" min="0" step="0.5" required></div><div><label for="pr-c">Categoría</label><input id="pr-c" list="pr-cats" value="Bebidas"><datalist id="pr-cats">${[...new Set(P.map(p=>p.categoria))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div><div><label for="pr-s">Sede</label><select id="pr-s">${sedeOpts('todas',true)}</select></div></div><p><button>Agregar</button></p></form>
+  <div class="box scroll"><table class="stack"><thead><tr><th>Producto</th><th>Precio</th><th>Categoría</th><th>Sede</th><th></th></tr></thead><tbody>${P.map(p=>`<tr><td>${esc(p.nombre)}</td><td>Bs <input type="number" min="0" step="0.5" value="${esc(p.precio)}" data-precio="${esc(p.id)}" style="width:90px;display:inline-block" aria-label="Precio de ${esc(p.nombre)}"></td><td>${esc(p.categoria)}</td><td>${esc(sedeN(p.sede))}</td><td><div class="row"><button class="sm ghost" data-a="tog" data-id="${esc(p.id)}">${p.activo?'Ocultar':'Mostrar'}</button><button class="sm del" data-a="del" data-id="${esc(p.id)}">Borrar</button></div></td></tr>`).join('')}</tbody></table></div>`;
+  T.querySelectorAll('form[data-id]').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const s=D.sedes.find(x=>x.id===f.dataset.id);for(const k of['wifi_red','wifi_clave','servicio'])s[k]=f.elements[k].value.trim();if(await put('sedes',s))toast('Guardado')}));
+  $('fpr').addEventListener('submit',async e=>{e.preventDefault();const p={id:uid(),nombre:$('pr-n').value.trim(),precio:+$('pr-p').value,categoria:$('pr-c').value.trim()||'Otros',sede:$('pr-s').value,activo:true,orden:D.productos.length+1};D.productos.push(p);if(await put('productos',p))toast('Producto agregado');else D.productos.pop();renderTab()});
+  T.querySelectorAll('[data-precio]').forEach(i=>i.addEventListener('change',async()=>{const p=D.productos.find(x=>x.id===i.dataset.precio);p.precio=+i.value;if(await put('productos',p))toast('Precio actualizado')}));
+  T.querySelector('tbody').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const p=D.productos.find(x=>x.id===b.dataset.id);if(!p)return;
+   if(b.dataset.a==='tog'){p.activo=!p.activo;await put('productos',p)}else{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='¿Seguro?';return}D.productos=D.productos.filter(x=>x!==p);await quitar('productos',p.id)}renderTab()})}
+
  if(tabAct==='opis'){const o=D.opiniones;T.innerHTML=`<div class="box"><p class="note">Marca "Mostrar en la web" en las mejores opiniones para que aparezcan en la portada.</p>${o.length?`<div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Sede</th><th>Nota</th><th>Limpieza / Atención</th><th>Volvería</th><th>Comentario</th><th>En la web</th></tr></thead><tbody>${o.map(x=>`<tr><td>${esc(fmtF(x.fecha))}</td><td>${esc(sedeN(x.sede))}</td><td><span class="stars">${stars(x.nota)}</span></td><td>${x.limpieza} / ${x.atencion}</td><td>${esc(x.volver)}</td><td>${esc(x.comentario)}${x.nombre?`<br><span class="note">${esc(x.nombre)}</span>`:''}</td><td><input type="checkbox" data-id="${x.id}" ${x.destacada?'checked':''} aria-label="Mostrar en la web" style="width:24px;min-height:24px"></td></tr>`).join('')}</tbody></table></div>`:'<p>Todavía no hay opiniones. Imprime el QR de la encuesta en Ajustes y ponlo en cada habitación.</p>'}</div>`;
   T.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.addEventListener('change',async()=>{const x=D.opiniones.find(y=>y.id===cb.dataset.id);x.destacada=cb.checked;if(!await put('opiniones',x))return;toast(cb.checked?'Se muestra en la web':'Oculta de la web')}))}
 
@@ -506,7 +618,7 @@ function renderTab(){const T=$('tab');const c=D.config;
   <label for="a-clave">Nueva contraseña del panel (déjala vacía para no cambiarla)</label><input id="a-clave" type="password" autocomplete="new-password">
   <p><button>Guardar</button></p></form>
   <div class="box"><h3>QR para imprimir</h3><p class="note">Pon el de la encuesta en cada habitación o en recepción. El enlace funcionará con tu dirección web definitiva cuando la publiquemos.</p>
-  <div class="row" style="gap:24px;align-items:start">${D.sedes.map(s=>`<div style="text-align:center"><div class="qr" data-qr="${esc(base+'#opina-'+s.id)}"></div><div class="note">Encuesta ${esc(s.nombre)}</div></div>`).join('')}<div style="text-align:center"><div class="qr" data-qr="${esc(base+'#mi-tarjeta')}"></div><div class="note">Mi tarjeta</div></div></div></div>
+  <div class="row" style="gap:24px;align-items:start">${D.sedes.map(s=>`<div style="text-align:center"><div class="qr" data-qr="${esc(base+'#mi-estadia-'+s.id)}"></div><div class="note">Mi estadía ${esc(s.nombre)}</div></div><div style="text-align:center"><div class="qr" data-qr="${esc(base+'#opina-'+s.id)}"></div><div class="note">Encuesta ${esc(s.nombre)}</div></div>`).join('')}<div style="text-align:center"><div class="qr" data-qr="${esc(base+'#mi-tarjeta')}"></div><div class="note">Mi tarjeta</div></div></div></div>
   <div class="box"><h3>Copia de seguridad</h3><p class="note">Copia todos los datos para guardarlos o pasarlos a otra computadora.</p><div class="row"><button class="ghost" id="a-copy" type="button">Copiar datos</button><button class="ghost" id="a-paste" type="button">Pegar datos</button></div><textarea id="a-json" rows="3" placeholder="Pega aquí los datos copiados y pulsa Pegar datos" style="margin-top:10px"></textarea></div>`;
   drawQR(T);
   $('fa').addEventListener('submit',async e=>{e.preventDefault();Object.assign(c,{marca:$('a-marca').value.trim()||c.marca,wa:normWa($('a-wa').value)||c.wa,premioSellos:Math.max(2,+$('a-ps').value||10),premioTexto:$('a-pt').value.trim(),unidad:$('a-un').value.trim(),cuponOpinion:$('a-cup').value.trim().toUpperCase(),lema:$('a-lema').value.trim(),textos:Object.fromEntries([...T.querySelectorAll('[data-k]')].map(i=>[i.dataset.k,i.value.trim()]).filter(([k,v])=>v&&v!==TXT_DEF[k]))});if(sb&&$('a-clave').value){const{error}=await sb.auth.updateUser({password:$('a-clave').value});if(error){toast('Contraseña no cambiada: '+error.message);return}}else if($('a-clave').value)c.clave=$('a-clave').value;if(await putConfig())toast('Ajustes guardados');renderTab()});
@@ -524,9 +636,9 @@ async function achicar(file){const url=URL.createObjectURL(file);const img=new I
  const m=1000,k=Math.min(1,m/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);return cv.toDataURL('image/jpeg',.78)}
 
 /* ---------- Navegación ---------- */
-function route(){const h=location.hash.slice(1)||'inicio';let v=h;
+function route(){const h=location.hash.slice(1)||'inicio';let v=h;document.querySelector('nav.top').classList.remove('open');$('burger').setAttribute('aria-expanded','false');
  if(h.startsWith('opina')){v='opina';const sid=h.split('-')[1];if(sid&&D.sedes.some(s=>s.id===sid))$('o-sede').value=sid;$('f-opina').hidden=false;$('o-gracias').hidden=true}
- else if(h==='mi-tarjeta')v='tarjeta';else if(h==='panel')showPanel();
+ else if(h==='mi-tarjeta')v='tarjeta';else if(h.startsWith('mi-estadia')){v='estadia';const sid=h.split('-')[2];if(sid&&D.sedes.some(s=>s.id===sid)){eSede=sid;renderEstadia()}}else if(h==='panel')showPanel();
  if(!$('v-'+v))v='inicio';
  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
  document.querySelectorAll('nav.top a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h&&a.id!=='logo'));
