@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Infinity Love Alojamientos</title>
 <meta name="claude:search" content="Sitio web de una cadena de alojamientos con portada publicitaria, galería de sedes con tarifas por hora y por noche, promociones con fecha de vencimiento y botón de reserva por WhatsApp. Incluye encuesta de satisfacción por QR, tarjeta de lealtad digital con sellos y un panel privado del dueño para fotos, promociones, opiniones y clientes. Tonos vino y rosa, tipografía elegante.">
+<link rel="icon" type="image/png" href="icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -111,10 +112,12 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
 
 /* ===== estilo plataforma de series ===== */
+nav.top .logo img{display:block;height:52px;width:auto;filter:drop-shadow(0 2px 6px #000a)}
+.bill-logo{display:block;width:clamp(150px,22vw,240px);height:auto;margin-bottom:6px;filter:drop-shadow(0 6px 18px #000c)}
 button,.btn{border-radius:6px}
 nav.top{position:fixed;left:0;right:0;background:linear-gradient(#000d,#0000);transition:background .3s}
 nav.top.solid{background:#0d0508f2;box-shadow:0 2px 12px #0008}
-nav.top .logo{font:34px/1 "Bebas Neue",Impact,sans-serif;color:var(--acc);letter-spacing:.02em}
+nav.top .logo{line-height:0}
 .view:not(#v-inicio){padding-top:var(--navh)}
 .bill{position:relative;min-height:min(90vh,780px);display:flex;align-items:flex-end;overflow:hidden;background:#000}
 .bill-pic{position:absolute;inset:0}.bill-pic img,.bill-pic svg{width:100%;height:100%;object-fit:cover;display:block}
@@ -161,7 +164,7 @@ footer{background:#0a0406;border-top:1px solid var(--line)}
 </head>
 <body>
 <nav class="top"><div class="w">
-  <a class="logo" href="#inicio" id="logo">Infinity Love</a>
+  <a class="logo" href="#inicio" id="logo"><img src="logo.png" alt="Infinity Love" width="510" height="420"></a>
   <div class="links" id="menu">
     <a href="#inicio">Inicio</a><a href="#alojamientos">Alojamientos</a><a href="#promociones">Promociones</a><a href="#opiniones">Opiniones</a><a href="#mi-tarjeta">Mi tarjeta</a>
   </div>
@@ -173,7 +176,7 @@ footer{background:#0a0406;border-top:1px solid var(--line)}
   <header class="bill">
     <div class="bill-pic" id="h-pic"></div>
     <div class="w bill-txt">
-      <div class="etiqueta"><i>IL</i> ALOJAMIENTOS</div>
+      <img class="bill-logo" src="logo.png" alt="" width="510" height="420">
       <h1 id="h-marca">Infinity Love Alojamientos</h1>
       <p class="lead" id="h-lema">Cuatro alojamientos en La Paz y El Alto, por hora o por noche. Limpios, seguros y a buen precio.</p>
       <div class="deal" id="h-deal"></div>
@@ -359,7 +362,7 @@ const TXT_LBL={btnReservar:'Botón de reserva (portada)',filaSedes:'Fila de aloj
 function renderSitio(){
  const c=D.config;const tx=c.textos||{};
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tx[e.dataset.t]||TXT_DEF[e.dataset.t]);
- for(const id of['logo','demo-marca','f-marca'])$(id).textContent=c.marca;
+ for(const id of['demo-marca','f-marca'])$(id).textContent=c.marca;
  $('h-marca').textContent=c.marca+' Alojamientos';$('h-lema').textContent=c.lema;
  document.title=c.marca+' Alojamientos';
  $('h-wa').href=waLink(`Hola ${c.marca}, quiero reservar una habitación.`);
