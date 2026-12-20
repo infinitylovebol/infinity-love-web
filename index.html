@@ -169,7 +169,13 @@ footer{background:#0a0406;border-top:1px solid var(--line)}
 .prod div{flex:1}.prod .q{display:flex;align-items:center;gap:6px}.prod .q button{width:40px;min-height:40px;padding:0;font-size:20px}.prod .q span{min-width:20px;text-align:center;font-weight:800}
 .pedido{position:sticky;bottom:0;background:#0d0508f5;border-top:1px solid var(--line);padding:10px 0;z-index:15}.pedido .w{gap:10px}.pedido input{flex:1 1 140px;width:auto}.pedido span{font-weight:800}
 .deco .precio{font:800 26px Manrope,sans-serif;color:var(--acc)}.deco ul{margin:4px 0;padding-left:20px}.deco li::marker{content:"✓ ";color:var(--acc)}
-dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(480px,92vw);padding:20px}dialog::backdrop{background:#000b}
+.extras-f{border:1px solid var(--line);border-radius:8px;margin:14px 0 0;padding:8px 12px}.extras-f legend{font-weight:700;font-size:14px;padding:0 6px}
+.xs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:4px 12px;max-height:240px;overflow:auto}
+.xs label{display:flex;gap:8px;align-items:center;font-weight:400;margin:0;min-height:40px}.xs input{width:20px;min-height:20px;accent-color:var(--acc)}.xs span{margin-left:auto;color:var(--soft);white-space:nowrap}
+.dd-total{font:800 20px Manrope,sans-serif;margin:10px 0 0}
+.xs-ver{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin-top:14px}
+.xs-ver div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px}.xs-ver b{color:var(--acc);white-space:nowrap}
+dialog{max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(480px,92vw);padding:20px}dialog::backdrop{background:#000b}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{nav,footer,.noprint{display:none!important}}
 </style>
@@ -236,11 +242,16 @@ dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);bord
   <h2 data-t="decoTitulo">Paquetes de decoración</h2>
   <p class="sub" data-t="decoSub">Elige un paquete y lo dejamos listo en tu habitación antes de que llegues.</p>
   <div class="grid" id="decos"></div>
+  <h3 style="margin-top:40px" data-t="extrasTitulo">Agrega a tu decoración</h3>
+  <p class="sub" data-t="extrasSub">Puedes sumarlos a cualquier paquete al reservar.</p>
+  <div class="xs-ver" id="extras-ver"></div>
 </div></section></div>
 <dialog id="dlg-deco"><form method="dialog" id="f-deco">
   <h3 id="dd-tit">Reservar decoración</h3>
   <label for="dd-sede">Sede</label><select id="dd-sede"></select>
   <div class="f2"><div><label for="dd-fecha">Fecha</label><input id="dd-fecha" type="date"></div><div><label for="dd-hora">Hora de llegada</label><input id="dd-hora" type="time"></div></div>
+  <fieldset class="extras-f"><legend>Agrega extras (opcional)</legend><div id="dd-extras" class="xs"></div></fieldset>
+  <p class="dd-total" id="dd-total"></p>
   <label for="dd-nota">Detalle (nombre, color favorito, etc.)</label><textarea id="dd-nota" rows="2" maxlength="200"></textarea>
   <p class="row"><button type="submit" value="ok" class="wa">Reservar por WhatsApp</button><button type="submit" value="no" class="ghost">Cancelar</button></p>
 </form></dialog>
@@ -348,6 +359,9 @@ const SEED={
   {id:'d4',nombre:'Propuesta',precio:400,detalle:'Todo listo para la gran pregunta.',incluye:['Camino de pétalos','Globos y cortina de luces','Letrero Cásate conmigo','Velas LED'],fotos:[],activo:true,orden:4}],
  productos:[['pr1','Refresco personal',8,'Bebidas'],['pr2','Agua mineral',6,'Bebidas'],['pr3','Jugo',8,'Bebidas'],['pr4','Papas fritas',7,'Snacks'],['pr5','Galletas',5,'Snacks'],['pr6','Chocolate',6,'Snacks'],['pr7','Kit de aseo',10,'Otros'],['pr8','Toalla extra',5,'Otros']].map(([id,nombre,precio,categoria],i)=>({id,nombre,precio,categoria,sede:'todas',activo:true,orden:i+1}))
 };
+const EXTRAS_DEF=[['x1','Vino tinto',80],['x2','Espumante',90],['x3','Torta pequeña',70],['x4','Letrero personalizado',40],['x5','Ramo de rosas',60],['x6','Peluche',50],['x7','Caja de chocolates',35],['x8','10 globos extra',30],['x9','Fotos impresas (5)',25],['x10','Desayuno para dos',60]].map(([id,nombre,precio])=>({id,nombre,precio,activo:true}));
+SEED.decoraciones.unshift({id:'d0',nombre:'Sencillo',precio:100,detalle:'Un detalle bonito y económico.',incluye:['Pétalos de rosa en la cama','5 globos de corazón'],fotos:[],activo:true,orden:0});
+SEED.decoraciones.push({id:'d5',nombre:'Luna de miel',precio:350,detalle:'Para recién casados que quieren algo inolvidable.',incluye:['Cama con cisnes de toalla y pétalos','Cortina de luces','Globos blancos y dorados','Letrero Recién casados'],fotos:[],activo:true,orden:5});
 SEED.sedes.forEach(s=>Object.assign(s,{wifi_red:'',wifi_clave:'',servicio:'Escríbenos por WhatsApp con tu número de habitación y te llevamos lo que necesites.'}));
 const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 SEED.promos[0].vence=addDays(30);SEED.promos[2].vence=addDays(60);
@@ -402,13 +416,14 @@ const ART=(t='')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slic
 
 const waLink=(txt)=>`https://wa.me/${encodeURIComponent(D.config.wa)}?text=${encodeURIComponent(txt)}`;
 const sedeN=id=>id==='todas'?'Todas las sedes':(D.sedes.find(s=>s.id===id)?.nombre||'');
+const extras=()=>D.config.extras||EXTRAS_DEF;
 const vigentes=()=>D.promos.filter(p=>p.activa&&(!p.vence||p.vence>=hoy()));
 const stars=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
 const prom=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 
 /* ---------- SITIO ---------- */
 const TXT_DEF={};document.querySelectorAll('[data-t]').forEach(e=>TXT_DEF[e.dataset.t]=e.textContent);
-const TXT_LBL={btnReservar:'Botón de reserva (portada)',filaSedes:'Fila de alojamientos (inicio)',filaDeco:'Fila de decoraciones (inicio)',filaPromos:'Fila de promociones (inicio)',decoTitulo:'Título de Decoración',decoSub:'Texto de Decoración',estTitulo:'Título de Mi estadía',estSub:'Texto de Mi estadía',filaOpis:'Fila de opiniones (inicio)',btnVer:'Botón ver alojamientos',lealTitulo:'Título tarjeta de lealtad (portada)',alojTitulo:'Título de Alojamientos',alojSub:'Texto de Alojamientos',promoTitulo:'Título de Promociones',promoSub:'Texto de Promociones',opiTitulo:'Título de Opiniones',btnOpinar:'Botón dejar opinión',encTitulo:'Título de la encuesta',encSub:'Texto de la encuesta',tarjTitulo:'Título de Mi tarjeta',pie:'Texto del pie de página'};
+const TXT_LBL={btnReservar:'Botón de reserva (portada)',filaSedes:'Fila de alojamientos (inicio)',filaDeco:'Fila de decoraciones (inicio)',filaPromos:'Fila de promociones (inicio)',decoTitulo:'Título de Decoración',extrasTitulo:'Título de extras',extrasSub:'Texto de extras',decoSub:'Texto de Decoración',estTitulo:'Título de Mi estadía',estSub:'Texto de Mi estadía',filaOpis:'Fila de opiniones (inicio)',btnVer:'Botón ver alojamientos',lealTitulo:'Título tarjeta de lealtad (portada)',alojTitulo:'Título de Alojamientos',alojSub:'Texto de Alojamientos',promoTitulo:'Título de Promociones',promoSub:'Texto de Promociones',opiTitulo:'Título de Opiniones',btnOpinar:'Botón dejar opinión',encTitulo:'Título de la encuesta',encSub:'Texto de la encuesta',tarjTitulo:'Título de Mi tarjeta',pie:'Texto del pie de página'};
 function renderSitio(){
  const c=D.config;const tx=c.textos||{};
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tx[e.dataset.t]||TXT_DEF[e.dataset.t]);
@@ -426,6 +441,7 @@ function renderSitio(){
  const decos=D.decoraciones.filter(d=>d.activo).sort((a,b)=>a.orden-b.orden);
  $('r-deco').innerHTML=decos.map(d=>`<a class="tile" href="#decoracion">${d.fotos[0]?`<img src="${esc(d.fotos[0])}" alt="" loading="lazy">`:ART()}<span class="badge">Bs ${esc(d.precio)}</span><div class="cap"><strong>${esc(d.nombre)}</strong><span>${esc(d.detalle)}</span></div></a>`).join('')||'<p class="note">Pronto publicaremos paquetes.</p>';
  $('decos').innerHTML=decos.map(d=>`<article class="sede deco"><div class="gal" tabindex="0" aria-label="Fotos de ${esc(d.nombre)}">${d.fotos.length?d.fotos.map(f=>`<img src="${esc(f)}" alt="" loading="lazy">`).join(''):ART(d.nombre)}</div><div class="b"><h3>${esc(d.nombre)}</h3><span class="precio">Bs ${esc(d.precio)}</span><p style="margin:0">${esc(d.detalle)}</p><ul>${d.incluye.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="acts"><button type="button" class="wa" data-deco="${esc(d.id)}">Reservar este paquete</button></div></div></article>`).join('')||'<p>Pronto publicaremos paquetes de decoración.</p>';
+ $('extras-ver').innerHTML=extras().filter(x=>x.activo).map(x=>`<div><span>${esc(x.nombre)}</span><b>Bs ${esc(x.precio)}</b></div>`).join('');
  $('dd-sede').innerHTML=sedes.map(s=>`<option value="${esc(s.id)}">${esc(s.nombre)} · ${esc(s.zona)}</option>`).join('');
  renderEstadia();
  $('r-promos').innerHTML=vigentes().map(p=>`<a class="tile promo-t" href="${esc(waLink(`Hola, quiero usar la promoción "${p.titulo}"${p.codigo?' código '+p.codigo:''}.`))}"><b>${esc(p.big)}</b><div><strong>${esc(p.titulo)}</strong><div style="font-size:13px">${esc(sedeN(p.sede))}${p.vence?' · hasta el '+esc(fmtF(p.vence)):''}</div></div></a>`).join('')||'<p class="note">Pronto habrá nuevas promociones.</p>';
@@ -451,9 +467,13 @@ function renderSitio(){
 
 /* ---------- Decoración ---------- */
 let decoSel=null;
-$('decos').addEventListener('click',e=>{const b=e.target.closest('[data-deco]');if(!b)return;decoSel=D.decoraciones.find(d=>d.id===b.dataset.deco);$('dd-tit').textContent='Reservar: '+decoSel.nombre+' (Bs '+decoSel.precio+')';$('dd-fecha').min=hoy();$('dlg-deco').showModal()});
+$('decos').addEventListener('click',e=>{const b=e.target.closest('[data-deco]');if(!b)return;decoSel=D.decoraciones.find(d=>d.id===b.dataset.deco);$('dd-tit').textContent='Reservar: '+decoSel.nombre+' (Bs '+decoSel.precio+')';$('dd-fecha').min=hoy();
+ $('dd-extras').innerHTML=extras().filter(x=>x.activo).map(x=>`<label><input type="checkbox" value="${esc(x.id)}"> ${esc(x.nombre)}<span>Bs ${esc(x.precio)}</span></label>`).join('');ddTotal();$('dlg-deco').showModal()});
+const ddSel=()=>[...$('dd-extras').querySelectorAll('input:checked')].map(i=>extras().find(x=>x.id===i.value)).filter(Boolean);
+const ddTotal=()=>{$('dd-total').textContent='Total: Bs '+(+decoSel.precio+ddSel().reduce((a,x)=>a+ +x.precio,0))};
+$('dd-extras').addEventListener('change',ddTotal);
 $('dlg-deco').addEventListener('close',()=>{if($('dlg-deco').returnValue!=='ok'||!decoSel)return;const s=D.sedes.find(x=>x.id===$('dd-sede').value);
- const t=`Hola, quiero reservar la decoración "${decoSel.nombre}" (Bs ${decoSel.precio}) en ${s?.nombre||''}${$('dd-fecha').value?' para el '+fmtF($('dd-fecha').value):''}${$('dd-hora').value?' a las '+$('dd-hora').value:''}.${$('dd-nota').value.trim()?' Detalle: '+$('dd-nota').value.trim():''}`;
+ const t=`Hola, quiero reservar la decoración "${decoSel.nombre}" (Bs ${decoSel.precio}) en ${s?.nombre||''}${$('dd-fecha').value?' para el '+fmtF($('dd-fecha').value):''}${$('dd-hora').value?' a las '+$('dd-hora').value:''}.${ddSel().length?' Extras: '+ddSel().map(x=>`${x.nombre} (Bs ${x.precio})`).join(', ')+'.':''} ${$('dd-total').textContent}.${$('dd-nota').value.trim()?' Detalle: '+$('dd-nota').value.trim():''}`;
  location.href=waLink(t)});
 
 /* ---------- Mi estadía ---------- */
@@ -561,7 +581,9 @@ function renderTab(){const T=$('tab');const c=D.config;
     if(b.dataset.f==='del')F.splice(i,1);else{const j=b.dataset.f==='up'?i-1:i+1;if(j<0||j>=F.length)return;[F[i],F[j]]=[F[j],F[i]]}await put('sedes',s);renderTab()})})}
 
  if(tabAct==='deco'){const L=[...D.decoraciones].sort((a,b)=>a.orden-b.orden);
-  T.innerHTML=`<p><button type="button" id="dn">+ Nuevo paquete</button></p>`+L.map(d=>`<form class="box" data-id="${esc(d.id)}"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(d.nombre)}</h3><span class="pill ${d.activo?'on':''}">${d.activo?'Visible':'Oculto'}</span></div><div class="f2">
+  const X=extras();
+  T.innerHTML=`<div class="box"><h3>Extras (vino, torta, letreros…)</h3><p class="note">El cliente los marca al reservar cualquier paquete.</p><div class="scroll"><table class="stack"><thead><tr><th>Extra</th><th>Precio (Bs)</th><th>Visible</th><th></th></tr></thead><tbody id="xt">${X.map((x,i)=>`<tr><td><input data-xi="${i}" data-xk="nombre" value="${esc(x.nombre)}" aria-label="Nombre"></td><td><input type="number" min="0" data-xi="${i}" data-xk="precio" value="${esc(x.precio)}" style="width:100px" aria-label="Precio"></td><td><input type="checkbox" data-xi="${i}" data-xk="activo" ${x.activo?'checked':''} style="width:24px;min-height:24px" aria-label="Visible"></td><td><button type="button" class="sm del" data-xdel="${i}">Borrar</button></td></tr>`).join('')}</tbody></table></div><p class="row"><button type="button" class="ghost" id="xadd">+ Agregar extra</button><button type="button" id="xsave">Guardar extras</button></p></div>
+  <p><button type="button" id="dn">+ Nuevo paquete</button></p>`+L.map(d=>`<form class="box" data-id="${esc(d.id)}"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(d.nombre)}</h3><span class="pill ${d.activo?'on':''}">${d.activo?'Visible':'Oculto'}</span></div><div class="f2">
   <div><label>Nombre</label><input name="nombre" value="${esc(d.nombre)}"></div><div><label>Precio (Bs)</label><input name="precio" type="number" min="0" value="${esc(d.precio)}"></div><div><label>Orden</label><input name="orden" type="number" value="${esc(d.orden)}"></div>
   <div><label>Mostrar en la web</label><select name="activo"><option value="1" ${d.activo?'selected':''}>Sí</option><option value="0" ${d.activo?'':'selected'}>No</option></select></div></div>
   <label>Descripción corta</label><input name="detalle" value="${esc(d.detalle)}">
@@ -569,6 +591,11 @@ function renderTab(){const T=$('tab');const c=D.config;
   <label>Fotos</label><div class="thumbs">${d.fotos.map((f,i)=>`<figure><img src="${esc(f)}" alt=""><div><button type="button" class="del" data-i="${i}" aria-label="Quitar foto">✕</button></div></figure>`).join('')||'<span class="note">Sin fotos todavía.</span>'}</div>
   <input type="file" accept="image/*" multiple style="margin-top:10px" aria-label="Subir fotos">
   <p class="row"><button>Guardar</button><button type="button" class="del" data-del="1">Borrar paquete</button></p></form>`).join('');
+  const xs=structuredClone(X);
+  T.querySelector('#xt').addEventListener('input',e=>{const i=e.target.dataset.xi;if(i===undefined)return;const k=e.target.dataset.xk;xs[i][k]=k==='activo'?e.target.checked:k==='precio'?+e.target.value:e.target.value});
+  T.querySelector('#xt').addEventListener('click',async e=>{const b=e.target.closest('[data-xdel]');if(!b)return;if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='¿Seguro?';return}xs.splice(+b.dataset.xdel,1);D.config.extras=xs;await putConfig();renderTab()});
+  $('xadd').addEventListener('click',async()=>{xs.push({id:uid(),nombre:'Nuevo extra',precio:0,activo:true});D.config.extras=xs;await putConfig();renderTab()});
+  $('xsave').addEventListener('click',async()=>{D.config.extras=xs.filter(x=>x.nombre.trim());if(await putConfig())toast('Extras guardados');renderTab()});
   $('dn').addEventListener('click',async()=>{const d={id:uid(),nombre:'Nuevo paquete',precio:0,detalle:'',incluye:[],fotos:[],activo:false,orden:D.decoraciones.length+1};D.decoraciones.push(d);if(!await put('decoraciones',d))D.decoraciones.pop();renderTab()});
   T.querySelectorAll('form').forEach(f=>{const d=D.decoraciones.find(x=>x.id===f.dataset.id);
    f.addEventListener('submit',async e=>{e.preventDefault();const g=n=>f.elements[n].value.trim();Object.assign(d,{nombre:g('nombre'),precio:+g('precio'),orden:+g('orden'),activo:g('activo')==='1',detalle:g('detalle'),incluye:g('incluye').split('\n').map(x=>x.trim()).filter(Boolean)});if(await put('decoraciones',d))toast('Paquete guardado');renderTab()});
