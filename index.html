@@ -176,6 +176,41 @@ footer{background:#0a0406;border-top:1px solid var(--line)}
 .xs-ver{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin-top:14px}
 .xs-ver div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px}.xs-ver b{color:var(--acc);white-space:nowrap}
 dialog{max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(480px,92vw);padding:20px}dialog::backdrop{background:#000b}
+/* ===== efectos ===== */
+@keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+@keyframes brillo{0%,100%{filter:drop-shadow(0 6px 18px #000c) drop-shadow(0 0 0 #ff3d6a00)}50%{filter:drop-shadow(0 6px 18px #000c) drop-shadow(0 0 22px #ff3d6a99)}}
+@keyframes late{0%{box-shadow:0 0 0 0 #1fae5bb3}70%{box-shadow:0 0 0 14px #1fae5b00}100%{box-shadow:0 0 0 0 #1fae5b00}}
+@keyframes sube{0%{transform:translateY(0) scale(.6);opacity:0}10%{opacity:.9}100%{transform:translateY(-110vh) scale(1.1) rotate(25deg);opacity:0}}
+@keyframes barrido{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(220%) skewX(-20deg)}}
+.view.on{animation:entra .5s ease-out both}
+#v-inicio.on{animation:none}
+.bill-pic img,.bill-pic svg{animation:zoom 22s ease-in-out infinite alternate;transform-origin:60% 40%}
+.bill-txt>*{animation:entra .8s cubic-bezier(.2,.7,.2,1) both}
+.bill-txt>:nth-child(1){animation:entra .8s both,flota 6s ease-in-out .8s infinite}
+.bill-logo{animation:entra .8s both,flota 6s ease-in-out .8s infinite,brillo 3.5s ease-in-out infinite!important}
+.bill-txt>:nth-child(2){animation-delay:.15s}.bill-txt>:nth-child(3){animation-delay:.3s}.bill-txt>:nth-child(4){animation-delay:.45s}.bill-txt>:nth-child(5){animation-delay:.6s}
+.btn.play,#e-pedir,.deco .acts .wa{animation:late 2.2s ease-out infinite}
+.corazones{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.corazones i{position:absolute;bottom:-40px;font-style:normal;color:#ff3d6a;opacity:0;animation:sube linear infinite;text-shadow:0 0 12px #ff3d6a88}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.tile::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,#fff0,#ffffff38,#fff0);transform:translateX(-120%) skewX(-20deg);pointer-events:none}
+.tile:hover::after{animation:barrido .8s ease}
+.tile>img,.tile>svg{transition:transform .6s ease}.tile:hover>img,.tile:hover>svg{transform:scale(1.08)}
+.sede,.promo,.rev,.xs-ver div,.prod{transition:transform .3s ease,box-shadow .3s ease,border-color .3s}
+.sede:hover,.promo:hover,.rev:hover{transform:translateY(-6px);box-shadow:0 16px 34px #000a;border-color:#ff3d6a66}
+.xs-ver div:hover,.prod:hover{transform:translateY(-3px);border-color:#ff3d6a66}
+button,.btn{transition:transform .15s ease,filter .2s,background .2s}
+button:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}button:active,.btn:active{transform:translateY(0) scale(.97)}
+nav.top .links a{position:relative}nav.top .links a::after{content:"";position:absolute;left:10px;right:10px;bottom:3px;height:2px;background:var(--acc);transform:scaleX(0);transition:transform .25s ease}
+nav.top .links a:hover::after,nav.top .links a[aria-current]::after{transform:scaleX(1)}
+.gear svg{transition:transform .6s ease}.gear:hover svg{transform:rotate(120deg)}
+.stamps i.on{animation:entra .4s both}
+dialog[open]{animation:entra .3s ease-out}
+.card-l{transition:transform .4s ease}.card-l:hover{transform:rotate(-1.5deg) scale(1.02)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.rv{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{nav,footer,.noprint{display:none!important}}
 </style>
@@ -195,6 +230,7 @@ dialog{max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);bor
 <div class="view" id="v-inicio">
   <header class="bill">
     <div class="bill-pic" id="h-pic"></div>
+    <div class="corazones" id="corazones" aria-hidden="true"></div>
     <div class="w bill-txt">
       <img class="bill-logo" src="logo.png" alt="" width="510" height="420">
       <h1 id="h-marca">Infinity Love Alojamientos</h1>
@@ -688,7 +724,12 @@ const nav=document.querySelector('nav.top');
 const navSolid=()=>nav.classList.toggle('solid',scrollY>40||!$('v-inicio').classList.contains('on'));
 addEventListener('scroll',navSolid,{passive:true});addEventListener('hashchange',navSolid);
 const navObs=new ResizeObserver(()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px'));navObs.observe(nav);
-renderSitio();route();navSolid();iniciarNube();
+$('corazones').innerHTML=Array.from({length:14},(_,i)=>`<i style="left:${(i*37)%100}%;font-size:${12+(i*7)%22}px;animation-duration:${9+(i*5)%9}s;animation-delay:${(i*1.3)%12}s">♥</i>`).join('');
+const rvObs='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.12}):null;
+function revelar(){if(!rvObs)return;document.querySelectorAll('.view.on:not(#v-panel) :is(.fila,.sede,.promo,.rev,.box,.xs-ver div,.prod,.card-l,section h2,.two>div):not(.rv)').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=Math.min(i%6,5)*70+'ms';rvObs.observe(el)})}
+new MutationObserver(()=>requestAnimationFrame(revelar)).observe(document.body,{childList:true,subtree:true});
+addEventListener('hashchange',()=>requestAnimationFrame(revelar));
+renderSitio();route();navSolid();iniciarNube();revelar();
 }
 </script>
 </body>
