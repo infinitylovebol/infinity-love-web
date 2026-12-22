@@ -320,9 +320,10 @@ dialog{max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);bor
 </div></div>
 
 <footer><div class="w">
-  <div><strong id="f-marca" style="font:24px 'DM Serif Display',serif">Infinity Love</strong><br><span id="f-tel"></span></div>
+  <div><strong id="f-marca" style="font:24px 'DM Serif Display',serif">Infinity Love</strong><br><span id="f-tel" style="white-space:pre-line"></span></div>
   <div class="note" style="color:#f3b9c7" data-t="pie">Pagos por QR bancario o efectivo. Reservas por WhatsApp.</div>
 </div></footer>
+<dialog id="dlg-wa"><h3>¿A qué número quieres escribir?</h3><div id="wa-opts" class="row" style="flex-direction:column;align-items:stretch;gap:10px"></div><form method="dialog"><p><button class="ghost" style="width:100%">Cancelar</button></p></form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -415,6 +416,13 @@ async function iniciarNube(){
 const ART=(t='')=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(t||'Ilustración de alojamiento')}"><defs><linearGradient id="g${t.length}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0616"/><stop offset="1" stop-color="#8d1f4b"/></linearGradient></defs><rect width="400" height="300" fill="url(#g${t.length})"/><path d="M0 190 L70 120 L110 150 L170 70 L215 115 L250 90 L330 160 L400 120 L400 300 L0 300Z" fill="#3d0820"/><path d="M150 92 L170 70 L190 92 L180 88 L170 96 L160 88Z" fill="#fbe3e9"/><g fill="#ffd0da">${Array.from({length:46},(_,i)=>`<circle cx="${(i*53)%400}" cy="${205+((i*37)%85)}" r="${1+(i%3)}" opacity="${.4+(i%5)/8}"/>`).join('')}</g><g transform="translate(200 210)"><rect x="-70" y="-80" width="140" height="110" rx="8" fill="#5b0f2e" stroke="#ffd0da" stroke-width="2"/>${[0,1,2].map(r=>[0,1,2,3].map(c=>`<rect x="${-58+c*30}" y="${-68+r*30}" width="20" height="20" rx="3" fill="${(r+c)%3?'#ffcf7a':'#2a0616'}"/>`).join('')).join('')}<path d="M0 -112 c-9 -14 -30 -8 -26 8 c3 12 26 24 26 24 c0 0 23 -12 26 -24 c4 -16 -17 -22 -26 -8z" fill="#ff4f6d"/></g>${t?`<text x="20" y="280" fill="#fbe3e9" font-family="Manrope,sans-serif" font-size="18" font-weight="800">${esc(t)}</text>`:''}</svg>`;
 
 const waLink=(txt)=>`https://wa.me/${encodeURIComponent(D.config.wa)}?text=${encodeURIComponent(txt)}`;
+function abrirWa(url){const c=D.config;if(!c.wa2){location.href=url;return}
+ const q=url.split('?')[1]||'';
+ $('wa-opts').innerHTML=[[c.waNombre1||'Número 1',c.wa],[c.waNombre2||'Número 2',c.wa2]].map(([n,w])=>`<a class="btn wa" href="https://wa.me/${encodeURIComponent(w)}${q?'?'+esc(q):''}">${esc(n)} · +${esc(w)}</a>`).join('');
+ $('dlg-wa').showModal()}
+$('wa-opts').addEventListener('click',()=>$('dlg-wa').close());
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me/"]');if(!a||e.defaultPrevented||a.closest('#wa-opts,#v-panel'))return;
+ if(!D.config.wa2||!a.href.startsWith('https://wa.me/'+D.config.wa+'?')&&a.href!=='https://wa.me/'+D.config.wa)return;e.preventDefault();abrirWa(a.href)});
 const sedeN=id=>id==='todas'?'Todas las sedes':(D.sedes.find(s=>s.id===id)?.nombre||'');
 const extras=()=>D.config.extras||EXTRAS_DEF;
 const vigentes=()=>D.promos.filter(p=>p.activa&&(!p.vence||p.vence>=hoy()));
@@ -431,7 +439,7 @@ function renderSitio(){
  $('h-marca').textContent=c.marca+' Alojamientos';$('h-lema').textContent=c.lema;
  document.title=c.marca+' Alojamientos';
  $('h-wa').href=waLink(`Hola ${c.marca}, quiero reservar una habitación.`);
- $('f-tel').textContent='WhatsApp: +'+c.wa;
+ $('f-tel').textContent=[[c.waNombre1,c.wa],[c.waNombre2,c.wa2]].filter(x=>x[1]).map(([n,w])=>`WhatsApp${n?' '+n:''}: +${w}`).join('\n');
  const v=vigentes();const top=v[0];
  $('h-deal').innerHTML=top?`<b>${esc(top.big)}</b><span>${esc(top.titulo)}</span>${top.vence?`<span class="note">hasta el ${esc(fmtF(top.vence))}</span>`:''}`:'<b>Desde Bs 10</b>la hora, en cualquiera de nuestras cuatro sedes.';
  const sedes=[...D.sedes].sort((a,b)=>a.orden-b.orden);
@@ -474,7 +482,7 @@ const ddTotal=()=>{$('dd-total').textContent='Total: Bs '+(+decoSel.precio+ddSel
 $('dd-extras').addEventListener('change',ddTotal);
 $('dlg-deco').addEventListener('close',()=>{if($('dlg-deco').returnValue!=='ok'||!decoSel)return;const s=D.sedes.find(x=>x.id===$('dd-sede').value);
  const t=`Hola, quiero reservar la decoración "${decoSel.nombre}" (Bs ${decoSel.precio}) en ${s?.nombre||''}${$('dd-fecha').value?' para el '+fmtF($('dd-fecha').value):''}${$('dd-hora').value?' a las '+$('dd-hora').value:''}.${ddSel().length?' Extras: '+ddSel().map(x=>`${x.nombre} (Bs ${x.precio})`).join(', ')+'.':''} ${$('dd-total').textContent}.${$('dd-nota').value.trim()?' Detalle: '+$('dd-nota').value.trim():''}`;
- location.href=waLink(t)});
+ abrirWa(waLink(t))});
 
 /* ---------- Mi estadía ---------- */
 let eSede=null;const carrito={};
@@ -636,7 +644,8 @@ function renderTab(){const T=$('tab');const c=D.config;
 
  if(tabAct==='ajustes'){const base=location.href.split('#')[0];
   T.innerHTML=`<form class="box" id="fa"><h3>Datos del negocio</h3><div class="f2">
-  <div><label for="a-marca">Marca</label><input id="a-marca" value="${esc(c.marca)}"></div><div><label for="a-wa">WhatsApp con código de país</label><input id="a-wa" value="${esc(c.wa)}"></div>
+  <div><label for="a-marca">Marca</label><input id="a-marca" value="${esc(c.marca)}"></div><div><label for="a-wa">WhatsApp 1 con código de país</label><input id="a-wa" value="${esc(c.wa)}"></div><div><label for="a-wn1">Nombre del WhatsApp 1</label><input id="a-wn1" value="${esc(c.waNombre1||'')}" placeholder="Ej. Reservas"></div>
+  <div><label for="a-wa2">WhatsApp 2 (opcional)</label><input id="a-wa2" value="${esc(c.wa2||'')}" placeholder="591XXXXXXXX"></div><div><label for="a-wn2">Nombre del WhatsApp 2</label><input id="a-wn2" value="${esc(c.waNombre2||'')}" placeholder="Ej. Recepción"></div>
   <div><label for="a-ps">Sellos para el premio</label><input id="a-ps" type="number" min="2" max="20" value="${esc(c.premioSellos)}"></div><div><label for="a-pt">Premio</label><input id="a-pt" value="${esc(c.premioTexto)}"></div>
   <div><label for="a-un">Un sello por</label><input id="a-un" value="${esc(c.unidad)}"></div><div><label for="a-cup">Cupón de agradecimiento por opinar</label><input id="a-cup" value="${esc(c.cuponOpinion)}"></div></div>
   <label for="a-lema">Frase de portada</label><textarea id="a-lema" rows="2">${esc(c.lema)}</textarea>
@@ -648,7 +657,7 @@ function renderTab(){const T=$('tab');const c=D.config;
   <div class="row" style="gap:24px;align-items:start">${D.sedes.map(s=>`<div style="text-align:center"><div class="qr" data-qr="${esc(base+'#mi-estadia-'+s.id)}"></div><div class="note">Mi estadía ${esc(s.nombre)}</div></div><div style="text-align:center"><div class="qr" data-qr="${esc(base+'#opina-'+s.id)}"></div><div class="note">Encuesta ${esc(s.nombre)}</div></div>`).join('')}<div style="text-align:center"><div class="qr" data-qr="${esc(base+'#mi-tarjeta')}"></div><div class="note">Mi tarjeta</div></div></div></div>
   <div class="box"><h3>Copia de seguridad</h3><p class="note">Copia todos los datos para guardarlos o pasarlos a otra computadora.</p><div class="row"><button class="ghost" id="a-copy" type="button">Copiar datos</button><button class="ghost" id="a-paste" type="button">Pegar datos</button></div><textarea id="a-json" rows="3" placeholder="Pega aquí los datos copiados y pulsa Pegar datos" style="margin-top:10px"></textarea></div>`;
   drawQR(T);
-  $('fa').addEventListener('submit',async e=>{e.preventDefault();Object.assign(c,{marca:$('a-marca').value.trim()||c.marca,wa:normWa($('a-wa').value)||c.wa,premioSellos:Math.max(2,+$('a-ps').value||10),premioTexto:$('a-pt').value.trim(),unidad:$('a-un').value.trim(),cuponOpinion:$('a-cup').value.trim().toUpperCase(),lema:$('a-lema').value.trim(),textos:Object.fromEntries([...T.querySelectorAll('[data-k]')].map(i=>[i.dataset.k,i.value.trim()]).filter(([k,v])=>v&&v!==TXT_DEF[k]))});if(sb&&$('a-clave').value){const{error}=await sb.auth.updateUser({password:$('a-clave').value});if(error){toast('Contraseña no cambiada: '+error.message);return}}else if($('a-clave').value)c.clave=$('a-clave').value;if(await putConfig())toast('Ajustes guardados');renderTab()});
+  $('fa').addEventListener('submit',async e=>{e.preventDefault();Object.assign(c,{marca:$('a-marca').value.trim()||c.marca,wa:normWa($('a-wa').value)||c.wa,wa2:normWa($('a-wa2').value),waNombre1:$('a-wn1').value.trim(),waNombre2:$('a-wn2').value.trim(),premioSellos:Math.max(2,+$('a-ps').value||10),premioTexto:$('a-pt').value.trim(),unidad:$('a-un').value.trim(),cuponOpinion:$('a-cup').value.trim().toUpperCase(),lema:$('a-lema').value.trim(),textos:Object.fromEntries([...T.querySelectorAll('[data-k]')].map(i=>[i.dataset.k,i.value.trim()]).filter(([k,v])=>v&&v!==TXT_DEF[k]))});if(sb&&$('a-clave').value){const{error}=await sb.auth.updateUser({password:$('a-clave').value});if(error){toast('Contraseña no cambiada: '+error.message);return}}else if($('a-clave').value)c.clave=$('a-clave').value;if(await putConfig())toast('Ajustes guardados');renderTab()});
   $('a-port-f').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;toast('Subiendo foto…');try{c.portada=await subirFoto(f,'portada')}catch(er){toast('No se pudo subir la foto');return}if(await putConfig())toast('Portada cambiada');renderTab()});
   $('a-port-del')?.addEventListener('click',async()=>{delete c.portada;await putConfig();renderTab()});
   $('a-copy').addEventListener('click',async()=>{const s=JSON.stringify(D);try{await navigator.clipboard.writeText(s);toast('Datos copiados')}catch(e){$('a-json').value=s;$('a-json').select();toast('Copia el texto del cuadro')}});
