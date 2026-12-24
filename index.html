@@ -87,8 +87,9 @@ footer{background:var(--wine);color:#f9d6df;padding:36px 0}
 footer .w{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
 /* panel */
 .panel{padding-block:28px 60px}
-.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid var(--line);margin-bottom:20px}
-.tabs button{background:transparent;color:var(--soft);border-radius:10px 10px 0 0;white-space:nowrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:20px;padding-bottom:6px}
+.tabs button{flex:none;background:transparent;color:var(--soft);border-radius:6px;white-space:nowrap}
+@media(max-width:600px){.tabs button{background:#ffffff0f;padding:8px 12px;font-size:14px;min-height:40px}.tabs button[aria-selected=true]{background:var(--acc);color:#fff;box-shadow:none}}
 .tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--acc)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px}
 .kpi{background:var(--blush);border-radius:18px;padding:16px}
@@ -175,6 +176,17 @@ footer{background:#0a0406;border-top:1px solid var(--line)}
 .dd-total{font:800 20px Manrope,sans-serif;margin:10px 0 0}
 .xs-ver{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin-top:14px}
 .xs-ver div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px}.xs-ver b{color:var(--acc);white-space:nowrap}
+.pasos{display:flex;gap:6px;padding:0;margin:8px 0 26px;list-style:none;counter-reset:p;flex-wrap:wrap}
+.pasos li{flex:1 1 0;min-width:70px;counter-increment:p;background:#ffffff0d;border-radius:6px;padding:8px 10px;font-size:14px;font-weight:700;color:var(--soft);border-bottom:3px solid #ffffff14;transition:all .3s}
+.pasos li::before{content:counter(p) ". "}.pasos li.ok{color:#fff;border-color:var(--acc);background:#ff3d6a1f}
+.armar{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+.resumen{position:sticky;top:calc(var(--navh) + 12px)}.resumen ul{list-style:none;padding:0;margin:8px 0}.resumen li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.resumen .tot{display:flex;justify-content:space-between;font:800 24px Manrope,sans-serif;margin:12px 0}
+@media(max-width:860px){.armar{grid-template-columns:1fr}.resumen{position:static}}
+.paso-t{display:flex;align-items:center;gap:10px;margin:30px 0 12px}.paso-t>span:first-child{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-size:17px;flex:none}
+.deco.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc),0 16px 34px #000a}
+.deco .acts button.elegida{background:var(--acc)}
+.d-bar{position:fixed;left:0;right:0;bottom:0}@media(max-width:860px){#v-decoracion section{padding-bottom:140px}}@media(min-width:861px){.d-bar{display:none}}
 dialog{max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(480px,92vw);padding:20px}dialog::backdrop{background:#000b}
 /* ===== efectos ===== */
 @keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -275,22 +287,29 @@ dialog[open]{animation:entra .3s ease-out}
 
 <!-- ===== DECORACIÓN ===== -->
 <div class="view" id="v-decoracion"><section><div class="w">
-  <h2 data-t="decoTitulo">Paquetes de decoración</h2>
-  <p class="sub" data-t="decoSub">Elige un paquete y lo dejamos listo en tu habitación antes de que llegues.</p>
-  <div class="grid" id="decos"></div>
-  <h3 style="margin-top:40px" data-t="extrasTitulo">Agrega a tu decoración</h3>
-  <p class="sub" data-t="extrasSub">Puedes sumarlos a cualquier paquete al reservar.</p>
-  <div class="xs-ver" id="extras-ver"></div>
-</div></section></div>
-<dialog id="dlg-deco"><form method="dialog" id="f-deco">
-  <h3 id="dd-tit">Reservar decoración</h3>
-  <label for="dd-sede">Sede</label><select id="dd-sede"></select>
-  <div class="f2"><div><label for="dd-fecha">Fecha</label><input id="dd-fecha" type="date"></div><div><label for="dd-hora">Hora de llegada</label><input id="dd-hora" type="time"></div></div>
-  <fieldset class="extras-f"><legend>Agrega extras (opcional)</legend><div id="dd-extras" class="xs"></div></fieldset>
-  <p class="dd-total" id="dd-total"></p>
-  <label for="dd-nota">Detalle (nombre, color favorito, etc.)</label><textarea id="dd-nota" rows="2" maxlength="200"></textarea>
-  <p class="row"><button type="submit" value="ok" class="wa">Reservar por WhatsApp</button><button type="submit" value="no" class="ghost">Cancelar</button></p>
-</form></dialog>
+  <h2 data-t="decoTitulo">Arma tu decoración</h2>
+  <p class="sub" data-t="decoSub">Elige un paquete, súmale lo que quieras y envíanos tu pedido. Lo dejamos listo en tu habitación antes de que llegues.</p>
+  <ol class="pasos" aria-label="Pasos"><li id="ps1">Decoración</li><li id="ps2">Extras</li><li id="ps3">Datos</li><li id="ps4">Enviar</li></ol>
+  <div class="armar">
+    <div>
+      <h3 class="paso-t"><span>1</span> Elige tu decoración</h3>
+      <div class="grid" id="decos"></div>
+      <h3 class="paso-t" id="paso2"><span>2</span> <span data-t="extrasTitulo" style="all:unset">Agrega lo que quieras</span></h3>
+      <p class="sub" data-t="extrasSub">Opcional. Toca + para sumar.</p>
+      <div class="prods" id="extras-ver"></div>
+      <h3 class="paso-t" id="paso3"><span>3</span> ¿Dónde y cuándo?</h3>
+      <div class="box"><div class="f2">
+        <div><label for="dd-sede">Sede</label><select id="dd-sede"></select></div>
+        <div><label for="dd-nom">A nombre de</label><input id="dd-nom" maxlength="40"></div>
+        <div><label for="dd-fecha">Fecha</label><input id="dd-fecha" type="date"></div>
+        <div><label for="dd-hora">Hora de llegada</label><input id="dd-hora" type="time"></div></div>
+        <label for="dd-nota">Detalle (nombre para el letrero, colores, sorpresa…)</label><textarea id="dd-nota" rows="2" maxlength="200"></textarea>
+      </div>
+    </div>
+    <aside class="box resumen" id="d-res" aria-live="polite"></aside>
+  </div>
+</div></section>
+</div>
 
 <!-- ===== MI ESTADÍA ===== -->
 <div class="view" id="v-estadia"><section><div class="w">
@@ -360,6 +379,7 @@ dialog[open]{animation:entra .3s ease-out}
   <div class="note" style="color:#f3b9c7" data-t="pie">Pagos por QR bancario o efectivo. Reservas por WhatsApp.</div>
 </div></footer>
 <dialog id="dlg-wa"><h3>¿A qué número quieres escribir?</h3><div id="wa-opts" class="row" style="flex-direction:column;align-items:stretch;gap:10px"></div><form method="dialog"><p><button class="ghost" style="width:100%">Cancelar</button></p></form></dialog>
+<div class="pedido d-bar" id="d-bar" hidden><div class="w row"><span id="d-bar-t"></span><button type="button" id="d-ver">Ver pedido</button></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -484,9 +504,10 @@ function renderSitio(){
  $('r-sedes').innerHTML=sedes.map(s=>`<a class="tile" href="#alojamientos">${s.fotos[0]?`<img src="${esc(s.fotos[0])}" alt="" loading="lazy">`:ART()}<span class="badge">Desde Bs ${esc(s.hora)}</span><div class="cap"><strong>${esc(s.nombre)}</strong><span>${esc(s.zona)}</span></div></a>`).join('');
  const decos=D.decoraciones.filter(d=>d.activo).sort((a,b)=>a.orden-b.orden);
  $('r-deco').innerHTML=decos.map(d=>`<a class="tile" href="#decoracion">${d.fotos[0]?`<img src="${esc(d.fotos[0])}" alt="" loading="lazy">`:ART()}<span class="badge">Bs ${esc(d.precio)}</span><div class="cap"><strong>${esc(d.nombre)}</strong><span>${esc(d.detalle)}</span></div></a>`).join('')||'<p class="note">Pronto publicaremos paquetes.</p>';
- $('decos').innerHTML=decos.map(d=>`<article class="sede deco"><div class="gal" tabindex="0" aria-label="Fotos de ${esc(d.nombre)}">${d.fotos.length?d.fotos.map(f=>`<img src="${esc(f)}" alt="" loading="lazy">`).join(''):ART(d.nombre)}</div><div class="b"><h3>${esc(d.nombre)}</h3><span class="precio">Bs ${esc(d.precio)}</span><p style="margin:0">${esc(d.detalle)}</p><ul>${d.incluye.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="acts"><button type="button" class="wa" data-deco="${esc(d.id)}">Reservar este paquete</button></div></div></article>`).join('')||'<p>Pronto publicaremos paquetes de decoración.</p>';
- $('extras-ver').innerHTML=extras().filter(x=>x.activo).map(x=>`<div><span>${esc(x.nombre)}</span><b>Bs ${esc(x.precio)}</b></div>`).join('');
- $('dd-sede').innerHTML=sedes.map(s=>`<option value="${esc(s.id)}">${esc(s.nombre)} · ${esc(s.zona)}</option>`).join('');
+ $('decos').innerHTML=decos.map(d=>`<article class="sede deco${dSel===d.id?' sel':''}"><div class="gal" tabindex="0" aria-label="Fotos de ${esc(d.nombre)}">${d.fotos.length?d.fotos.map(f=>`<img src="${esc(f)}" alt="" loading="lazy">`).join(''):ART(d.nombre)}</div><div class="b"><h3>${esc(d.nombre)}</h3><span class="precio">Bs ${esc(d.precio)}</span><p style="margin:0">${esc(d.detalle)}</p><ul>${d.incluye.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="acts"><button type="button" class="${dSel===d.id?'elegida':'wa'}" data-deco="${esc(d.id)}">${dSel===d.id?'Elegida ✓':'Elegir este paquete'}</button></div></div></article>`).join('')||'<p>Pronto publicaremos paquetes de decoración.</p>';
+ $('extras-ver').innerHTML=extras().filter(x=>x.activo).map(x=>`<div class="prod"><div><strong>${esc(x.nombre)}</strong><br><span class="note">Bs ${esc(x.precio)}</span></div><div class="q"><button type="button" class="ghost" data-x="${esc(x.id)}" data-d="-1" aria-label="Quitar ${esc(x.nombre)}">−</button><span id="xq-${esc(x.id)}">${dExt[x.id]||0}</span><button type="button" data-x="${esc(x.id)}" data-d="1" aria-label="Agregar ${esc(x.nombre)}">+</button></div></div>`).join('');
+ {const v=$('dd-sede').value;$('dd-sede').innerHTML='<option value="">Elige la sede</option>'+sedes.map(s=>`<option value="${esc(s.id)}">${esc(s.nombre)} · ${esc(s.zona)}</option>`).join('');$('dd-sede').value=v}
+ resumenDeco();
  renderEstadia();
  $('r-promos').innerHTML=vigentes().map(p=>`<a class="tile promo-t" href="${esc(waLink(`Hola, quiero usar la promoción "${p.titulo}"${p.codigo?' código '+p.codigo:''}.`))}"><b>${esc(p.big)}</b><div><strong>${esc(p.titulo)}</strong><div style="font-size:13px">${esc(sedeN(p.sede))}${p.vence?' · hasta el '+esc(fmtF(p.vence)):''}</div></div></a>`).join('')||'<p class="note">Pronto habrá nuevas promociones.</p>';
  const dst=D.opiniones.filter(o=>o.destacada);$('f-revs').hidden=!dst.length;
@@ -509,16 +530,28 @@ function renderSitio(){
  $('o-sede').innerHTML=sedes.map(s=>`<option value="${esc(s.id)}">${esc(s.nombre)} · ${esc(s.zona)}</option>`).join('');
 }
 
-/* ---------- Decoración ---------- */
-let decoSel=null;
-$('decos').addEventListener('click',e=>{const b=e.target.closest('[data-deco]');if(!b)return;decoSel=D.decoraciones.find(d=>d.id===b.dataset.deco);$('dd-tit').textContent='Reservar: '+decoSel.nombre+' (Bs '+decoSel.precio+')';$('dd-fecha').min=hoy();
- $('dd-extras').innerHTML=extras().filter(x=>x.activo).map(x=>`<label><input type="checkbox" value="${esc(x.id)}"> ${esc(x.nombre)}<span>Bs ${esc(x.precio)}</span></label>`).join('');ddTotal();$('dlg-deco').showModal()});
-const ddSel=()=>[...$('dd-extras').querySelectorAll('input:checked')].map(i=>extras().find(x=>x.id===i.value)).filter(Boolean);
-const ddTotal=()=>{$('dd-total').textContent='Total: Bs '+(+decoSel.precio+ddSel().reduce((a,x)=>a+ +x.precio,0))};
-$('dd-extras').addEventListener('change',ddTotal);
-$('dlg-deco').addEventListener('close',()=>{if($('dlg-deco').returnValue!=='ok'||!decoSel)return;const s=D.sedes.find(x=>x.id===$('dd-sede').value);
- const t=`Hola, quiero reservar la decoración "${decoSel.nombre}" (Bs ${decoSel.precio}) en ${s?.nombre||''}${$('dd-fecha').value?' para el '+fmtF($('dd-fecha').value):''}${$('dd-hora').value?' a las '+$('dd-hora').value:''}.${ddSel().length?' Extras: '+ddSel().map(x=>`${x.nombre} (Bs ${x.precio})`).join(', ')+'.':''} ${$('dd-total').textContent}.${$('dd-nota').value.trim()?' Detalle: '+$('dd-nota').value.trim():''}`;
- abrirWa(waLink(t))});
+/* ---------- Decoración: armar pedido ---------- */
+let dSel=null;const dExt={};
+function dItems(){const d=D.decoraciones.find(x=>x.id===dSel);const xs=Object.entries(dExt).filter(([,n])=>n>0).map(([id,n])=>({x:extras().find(e=>e.id===id),n})).filter(i=>i.x);
+ return{d,xs,tot:(d?+d.precio:0)+xs.reduce((a,i)=>a+i.n*i.x.precio,0)}}
+function resumenDeco(){const{d,xs,tot}=dItems();const sede=D.sedes.find(x=>x.id===$('dd-sede').value);
+ $('ps1').classList.toggle('ok',!!d);$('ps2').classList.toggle('ok',xs.length>0);$('ps3').classList.toggle('ok',!!sede&&!!$('dd-fecha').value);
+ $('d-res').innerHTML=`<h3 style="margin:0">Tu pedido</h3>${d||xs.length?`<ul>${d?`<li><span>${esc(d.nombre)}</span><b>Bs ${esc(d.precio)}</b></li>`:''}${xs.map(i=>`<li><span>${i.n} × ${esc(i.x.nombre)}</span><b>Bs ${i.n*i.x.precio}</b></li>`).join('')}</ul>
+ <p class="note" style="margin:0">${sede?esc(sede.nombre):'Sin sede elegida'}${$('dd-fecha').value?' · '+esc(fmtF($('dd-fecha').value)):''}${$('dd-hora').value?' · '+esc($('dd-hora').value):''}</p>
+ <div class="tot"><span>Total</span><span>Bs ${tot}</span></div><button type="button" class="wa" id="d-enviar" style="width:100%">Enviar pedido por WhatsApp</button><p style="text-align:center;margin:8px 0 0"><button type="button" class="ghost sm" id="d-limpiar">Empezar de nuevo</button></p>`:'<p class="note">Elige una decoración para empezar. Lo que agregues aparecerá aquí con el total.</p>'}`;
+ const n=(d?1:0)+xs.reduce((a,i)=>a+i.n,0);$('d-bar').hidden=!n||!$('v-decoracion').classList.contains('on');$('d-bar-t').textContent=`${d?d.nombre:'Extras'}${xs.length?' + '+xs.reduce((a,i)=>a+i.n,0)+' extra(s)':''} · Bs ${tot}`}
+$('decos').addEventListener('click',e=>{const b=e.target.closest('[data-deco]');if(!b)return;dSel=dSel===b.dataset.deco?null:b.dataset.deco;renderSitio();if(dSel)$('paso2').scrollIntoView({behavior:'smooth',block:'start'})});
+$('extras-ver').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const id=b.dataset.x;dExt[id]=Math.max(0,(dExt[id]||0)+ +b.dataset.d);$('xq-'+id).textContent=dExt[id];resumenDeco()});
+for(const id of['dd-sede','dd-fecha','dd-hora'])$(id).addEventListener('change',resumenDeco);
+$('d-res').addEventListener('click',e=>{
+ if(e.target.id==='d-limpiar'){dSel=null;for(const k in dExt)delete dExt[k];for(const id of['dd-sede','dd-fecha','dd-hora','dd-nota','dd-nom'])$(id).value='';renderSitio();return}
+ if(e.target.id!=='d-enviar')return;const{d,xs,tot}=dItems();const sede=D.sedes.find(x=>x.id===$('dd-sede').value);
+ if(!sede){toast('Elige la sede');$('dd-sede').focus();return}if(!$('dd-fecha').value){toast('Elige la fecha');$('dd-fecha').focus();return}
+ const L=['Hola, quiero hacer un pedido de decoración:',d?`• Paquete: ${d.nombre} (Bs ${d.precio})`:'',xs.length?'• Extras:\n'+xs.map(i=>`   - ${i.n} x ${i.x.nombre} (Bs ${i.n*i.x.precio})`).join('\n'):'',`• Sede: ${sede.nombre} (${sede.zona})`,`• Fecha: ${fmtF($('dd-fecha').value)}${$('dd-hora').value?', llegada '+$('dd-hora').value:''}`,$('dd-nom').value.trim()?'• A nombre de: '+$('dd-nom').value.trim():'',$('dd-nota').value.trim()?'• Detalle: '+$('dd-nota').value.trim():'',`*Total: Bs ${tot}*`].filter(Boolean);
+ $('ps4').classList.add('ok');abrirWa(waLink(L.join('\n')))});
+$('dd-fecha').min=hoy();
+$('d-ver').addEventListener('click',()=>$('d-res').scrollIntoView({behavior:'smooth',block:'start'}));
+addEventListener('hashchange',resumenDeco);
 
 /* ---------- Mi estadía ---------- */
 let eSede=null;const carrito={};
@@ -726,7 +759,7 @@ addEventListener('scroll',navSolid,{passive:true});addEventListener('hashchange'
 const navObs=new ResizeObserver(()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px'));navObs.observe(nav);
 $('corazones').innerHTML=Array.from({length:14},(_,i)=>`<i style="left:${(i*37)%100}%;font-size:${12+(i*7)%22}px;animation-duration:${9+(i*5)%9}s;animation-delay:${(i*1.3)%12}s">♥</i>`).join('');
 const rvObs='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.12}):null;
-function revelar(){if(!rvObs)return;document.querySelectorAll('.view.on:not(#v-panel) :is(.fila,.sede,.promo,.rev,.box,.xs-ver div,.prod,.card-l,section h2,.two>div):not(.rv)').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=Math.min(i%6,5)*70+'ms';rvObs.observe(el)})}
+function revelar(){if(!rvObs)return;document.querySelectorAll('.view.on:not(#v-panel) :is(.fila,.sede,.promo,.rev,.card-l,section h2):not(.rv)').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=Math.min(i%6,5)*70+'ms';rvObs.observe(el)})}
 new MutationObserver(()=>requestAnimationFrame(revelar)).observe(document.body,{childList:true,subtree:true});
 addEventListener('hashchange',()=>requestAnimationFrame(revelar));
 renderSitio();route();navSolid();iniciarNube();revelar();
