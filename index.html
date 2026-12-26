@@ -535,7 +535,7 @@ function renderSitio(){
   <div class="b"><h3>${esc(s.nombre)}</h3><div class="note">${esc(s.direccion)}</div>
   <div class="price"><div>Por hora desde<strong>Bs ${esc(s.hora)}</strong></div><div>Por noche desde<strong>Bs ${esc(s.noche)}</strong></div></div>
   <div class="tags">${[s.cap,...s.servicios].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
-  <div class="acts"><a class="btn wa" href="${esc(waLink(`Hola, quiero reservar en ${s.nombre} (${s.zona}).`))}">Reservar</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.coords||(s.direccion+', La Paz, Bolivia'))}">Cómo llegar</a></div></div></article>`).join('');
+  <div class="acts"><a class="btn wa" href="${esc(waLink(`Hola, quiero reservar en ${s.nombre} (${s.zona}).`))}">Reservar</a><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.coords||(s.direccion+', La Paz, Bolivia'))}">Cómo llegar</a></div></div></article>`).join('');
  $('promos').innerHTML=v.length?v.map(p=>`<article class="promo"><span class="big">${esc(p.big)}</span><h3 style="margin:0">${esc(p.titulo)}</h3><p style="margin:0">${esc(p.detalle)}</p><small>${esc(sedeN(p.sede))}${p.vence?' · hasta el '+esc(fmtF(p.vence)):''}</small>${p.codigo?`<div>Código <code>${esc(p.codigo)}</code></div>`:''}<a class="btn" style="margin-top:8px;align-self:start" href="${esc(waLink(`Hola, quiero usar la promoción "${p.titulo}"${p.codigo?' código '+p.codigo:''}.`))}">Lo quiero</a></article>`).join(''):'<p>Pronto publicaremos nuevas promociones.</p>';
  const ops=D.opiniones;
  const dest=ops.filter(o=>o.destacada).slice(0,6);
