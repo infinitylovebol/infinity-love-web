@@ -176,6 +176,11 @@ footer{background:#0a0406;border-top:1px solid var(--line)}
 .dd-total{font:800 20px Manrope,sans-serif;margin:10px 0 0}
 .xs-ver{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin-top:14px}
 .xs-ver div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px}.xs-ver b{color:var(--acc);white-space:nowrap}
+.animo{text-align:center;background:linear-gradient(135deg,#2a0f1c,#3d1226);border:1px solid #ff3d6a55;border-radius:12px;padding:22px 18px;margin:30px 0 0;animation:entra .6s cubic-bezier(.2,.7,.2,1) both;box-shadow:0 0 30px #ff3d6a22}
+.animo strong{display:block;font:44px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em;background:linear-gradient(90deg,#ffd27a,#ff3d6a,#ffd27a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:oro 4s linear infinite}
+.animo em{display:block;font-style:normal;font-weight:800;font-size:20px;margin:6px 0}
+.animo p{margin:6px auto;max-width:44em;color:#eadbe0}.animo small{display:block;margin-top:8px;font-weight:800;letter-spacing:.12em;font-size:12px;color:var(--soft)}
+@keyframes oro{to{background-position:-200% 0}}
 .pasos{display:flex;gap:6px;padding:0;margin:8px 0 26px;list-style:none;counter-reset:p;flex-wrap:wrap}
 .pasos li{flex:1 1 0;min-width:70px;counter-increment:p;background:#ffffff0d;border-radius:6px;padding:8px 10px;font-size:14px;font-weight:700;color:var(--soft);border-bottom:3px solid #ffffff14;transition:all .3s}
 .pasos li::before{content:counter(p) ". "}.pasos li.ok{color:#fff;border-color:var(--acc);background:#ff3d6a1f}
@@ -294,6 +299,12 @@ dialog[open]{animation:entra .3s ease-out}
     <div>
       <h3 class="paso-t"><span>1</span> Elige tu decoración</h3>
       <div class="grid" id="decos"></div>
+      <div class="animo" id="animo" hidden>
+        <strong data-t="animoTit">EXTRAS INFINITY</strong>
+        <em data-t="animoSub">¡Hazlo aún más especial!</em>
+        <p data-t="animoTxt">Personaliza cualquiera de nuestros paquetes agregando flores, chocolates, globos, mensajes y sorpresas especiales.</p>
+        <small data-t="animoPie">INFINITY LOVE · CADA DETALLE CUENTA</small>
+      </div>
       <h3 class="paso-t" id="paso2"><span>2</span> <span data-t="extrasTitulo" style="all:unset">Agrega lo que quieras</span></h3>
       <p class="sub" data-t="extrasSub">Opcional. Toca + para sumar.</p>
       <div class="prods" id="extras-ver"></div>
@@ -487,7 +498,7 @@ const prom=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 
 /* ---------- SITIO ---------- */
 const TXT_DEF={};document.querySelectorAll('[data-t]').forEach(e=>TXT_DEF[e.dataset.t]=e.textContent);
-const TXT_LBL={btnReservar:'Botón de reserva (portada)',filaSedes:'Fila de alojamientos (inicio)',filaDeco:'Fila de decoraciones (inicio)',filaPromos:'Fila de promociones (inicio)',decoTitulo:'Título de Decoración',extrasTitulo:'Título de extras',extrasSub:'Texto de extras',decoSub:'Texto de Decoración',estTitulo:'Título de Mi estadía',estSub:'Texto de Mi estadía',filaOpis:'Fila de opiniones (inicio)',btnVer:'Botón ver alojamientos',lealTitulo:'Título tarjeta de lealtad (portada)',alojTitulo:'Título de Alojamientos',alojSub:'Texto de Alojamientos',promoTitulo:'Título de Promociones',promoSub:'Texto de Promociones',opiTitulo:'Título de Opiniones',btnOpinar:'Botón dejar opinión',encTitulo:'Título de la encuesta',encSub:'Texto de la encuesta',tarjTitulo:'Título de Mi tarjeta',pie:'Texto del pie de página'};
+const TXT_LBL={btnReservar:'Botón de reserva (portada)',filaSedes:'Fila de alojamientos (inicio)',filaDeco:'Fila de decoraciones (inicio)',filaPromos:'Fila de promociones (inicio)',decoTitulo:'Título de Decoración',extrasTitulo:'Título de extras',animoTit:'Frase extras: título',animoSub:'Frase extras: subtítulo',animoTxt:'Frase extras: texto',animoPie:'Frase extras: pie',extrasSub:'Texto de extras',decoSub:'Texto de Decoración',estTitulo:'Título de Mi estadía',estSub:'Texto de Mi estadía',filaOpis:'Fila de opiniones (inicio)',btnVer:'Botón ver alojamientos',lealTitulo:'Título tarjeta de lealtad (portada)',alojTitulo:'Título de Alojamientos',alojSub:'Texto de Alojamientos',promoTitulo:'Título de Promociones',promoSub:'Texto de Promociones',opiTitulo:'Título de Opiniones',btnOpinar:'Botón dejar opinión',encTitulo:'Título de la encuesta',encSub:'Texto de la encuesta',tarjTitulo:'Título de Mi tarjeta',pie:'Texto del pie de página'};
 function renderSitio(){
  const c=D.config;const tx=c.textos||{};
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=tx[e.dataset.t]||TXT_DEF[e.dataset.t]);
@@ -535,7 +546,7 @@ let dSel=null;const dExt={};
 function dItems(){const d=D.decoraciones.find(x=>x.id===dSel);const xs=Object.entries(dExt).filter(([,n])=>n>0).map(([id,n])=>({x:extras().find(e=>e.id===id),n})).filter(i=>i.x);
  return{d,xs,tot:(d?+d.precio:0)+xs.reduce((a,i)=>a+i.n*i.x.precio,0)}}
 function resumenDeco(){const{d,xs,tot}=dItems();const sede=D.sedes.find(x=>x.id===$('dd-sede').value);
- $('ps1').classList.toggle('ok',!!d);$('ps2').classList.toggle('ok',xs.length>0);$('ps3').classList.toggle('ok',!!sede&&!!$('dd-fecha').value);
+ $('ps1').classList.toggle('ok',!!d);$('animo').hidden=!d;$('ps2').classList.toggle('ok',xs.length>0);$('ps3').classList.toggle('ok',!!sede&&!!$('dd-fecha').value);
  $('d-res').innerHTML=`<h3 style="margin:0">Tu pedido</h3>${d||xs.length?`<ul>${d?`<li><span>${esc(d.nombre)}</span><b>Bs ${esc(d.precio)}</b></li>`:''}${xs.map(i=>`<li><span>${i.n} × ${esc(i.x.nombre)}</span><b>Bs ${i.n*i.x.precio}</b></li>`).join('')}</ul>
  <p class="note" style="margin:0">${sede?esc(sede.nombre):'Sin sede elegida'}${$('dd-fecha').value?' · '+esc(fmtF($('dd-fecha').value)):''}${$('dd-hora').value?' · '+esc($('dd-hora').value):''}</p>
  <div class="tot"><span>Total</span><span>Bs ${tot}</span></div><button type="button" class="wa" id="d-enviar" style="width:100%">Enviar pedido por WhatsApp</button><p style="text-align:center;margin:8px 0 0"><button type="button" class="ghost sm" id="d-limpiar">Empezar de nuevo</button></p>`:'<p class="note">Elige una decoración para empezar. Lo que agregues aparecerá aquí con el total.</p>'}`;
