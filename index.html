@@ -184,6 +184,8 @@ footer{background:#0a0406;border-top:1px solid var(--line)}
 .x-cat{font-size:16px;margin:22px 0 10px;color:#ffd27a;letter-spacing:.02em}
 #extras-ver .prods{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.prod.xp{align-items:center}.prod.xp .q{flex:none}.emo{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ff3d6a33,#ff3d6a0d);border:1px solid #ff3d6a44;font-size:28px;line-height:1;transition:transform .3s}
 .prod.xp:hover .emo{transform:scale(1.12) rotate(-6deg)}.xprecio{color:var(--acc);font-size:15px}
+.port-prev{aspect-ratio:16/8;border-radius:10px;overflow:hidden;background:#000;margin:10px 0}.port-prev img,.port-prev svg{width:100%;height:100%;object-fit:cover;display:block}
+.edit-port{position:absolute;right:16px;bottom:16px;z-index:3;background:#000a;color:#fff;font-size:14px}
 .pasos{display:flex;gap:6px;padding:0;margin:8px 0 26px;list-style:none;counter-reset:p;flex-wrap:wrap}
 .pasos li{flex:1 1 0;min-width:70px;counter-increment:p;background:#ffffff0d;border-radius:6px;padding:8px 10px;font-size:14px;font-weight:700;color:var(--soft);border-bottom:3px solid #ffffff14;transition:all .3s}
 .pasos li::before{content:counter(p) ". "}.pasos li.ok{color:#fff;border-color:var(--acc);background:#ff3d6a1f}
@@ -251,6 +253,7 @@ dialog[open]{animation:entra .3s ease-out}
   <header class="bill">
     <div class="bill-pic" id="h-pic"></div>
     <div class="corazones" id="corazones" aria-hidden="true"></div>
+    <a class="btn edit-port" id="edit-port" href="#panel" hidden>📷 Cambiar foto de portada</a>
     <div class="w bill-txt">
       <img class="bill-logo" src="logo.png" alt="" width="510" height="420">
       <h1 id="h-marca">Infinity Love Alojamientos</h1>
@@ -514,6 +517,7 @@ function renderSitio(){
  $('h-deal').innerHTML=top?`<b>${esc(top.big)}</b><span>${esc(top.titulo)}</span>${top.vence?`<span class="note">hasta el ${esc(fmtF(top.vence))}</span>`:''}`:'<b>Desde Bs 10</b>la hora, en cualquiera de nuestras cuatro sedes.';
  const sedes=[...D.sedes].sort((a,b)=>a.orden-b.orden);
  const portada=c.portada||sedes.flatMap(s=>s.fotos)[0];
+ $('edit-port').hidden=!logged;
  $('h-pic').innerHTML=portada?`<img src="${esc(portada)}" alt="">`:ART();
  $('r-sedes').innerHTML=sedes.map(s=>`<a class="tile" href="#alojamientos">${s.fotos[0]?`<img src="${esc(s.fotos[0])}" alt="" loading="lazy">`:ART()}<span class="badge">Desde Bs ${esc(s.hora)}</span><div class="cap"><strong>${esc(s.nombre)}</strong><span>${esc(s.zona)}</span></div></a>`).join('');
  const decos=D.decoraciones.filter(d=>d.activo).sort((a,b)=>a.orden-b.orden);
@@ -626,9 +630,10 @@ $('registro').addEventListener('click',async()=>{const email=$('email').value.tr
  const{error}=await sb.auth.signUp({email,password:pw,options:{emailRedirectTo:location.href.split('#')[0]+'#panel'}});
  $('login-msg').textContent=error?'No se pudo crear: '+error.message:'Listo. Revisa tu correo, confirma la cuenta y luego entra aquí.'});
 $('salir').addEventListener('click',async()=>{if(sb){await sb.auth.signOut();admin=false;await cargar();renderSitio()}logged=false;try{sessionStorage.removeItem(KEY+'-in')}catch(e){}showPanel()});
-const TABS=[['resumen','Resumen'],['promos','Promociones'],['sedes','Alojamientos y fotos'],['deco','Decoración'],['estadia','Mi estadía y productos'],['opis','Opiniones'],['clientes','Clientes y lealtad'],['ajustes','Página, ajustes y QR']];
+const TABS=[['resumen','Resumen'],['portada','📷 Foto de portada'],['promos','Promociones'],['sedes','Alojamientos y fotos'],['deco','Decoración'],['estadia','Mi estadía y productos'],['opis','Opiniones'],['clientes','Clientes y lealtad'],['ajustes','Página, ajustes y QR']];
 function showPanel(){$('login').hidden=logged;$('adm').hidden=!logged;if(!logged)return;
  $('tabs').innerHTML=TABS.map(([k,t])=>`<button role="tab" data-tab="${k}" aria-selected="${k===tabAct}">${t}</button>`).join('');renderTab()}
+$('edit-port').addEventListener('click',()=>{tabAct='portada'});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tabAct=b.dataset.tab;showPanel()});
 
 const sedeOpts=(sel,todas)=>(todas?`<option value="todas">Todas las sedes</option>`:'')+D.sedes.map(s=>`<option value="${esc(s.id)}" ${s.id===sel?'selected':''}>${esc(s.nombre)}</option>`).join('');
@@ -671,6 +676,11 @@ function renderTab(){const T=$('tab');const c=D.config;
    f.querySelector('input[type=file]').addEventListener('change',async e=>{toast('Subiendo fotos…');try{for(const file of e.target.files)s.fotos.push(await subirFoto(file,s.id))}catch(er){toast('No se pudo subir una foto')}if(await put('sedes',s))toast('Fotos agregadas');renderTab()});
    f.querySelector('.thumbs').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,F=s.fotos;
     if(b.dataset.f==='del')F.splice(i,1);else{const j=b.dataset.f==='up'?i-1:i+1;if(j<0||j>=F.length)return;[F[i],F[j]]=[F[j],F[i]]}await put('sedes',s);renderTab()})})}
+
+ if(tabAct==='portada'){const sedFoto=[...D.sedes].sort((a,b)=>a.orden-b.orden).flatMap(x=>x.fotos)[0];const actual=c.portada||sedFoto;
+  T.innerHTML=`<div class="box"><h3>Foto de portada de la página de inicio</h3><p class="note">${c.portada?'Esta es tu foto de portada.':(sedFoto?'Ahora se muestra la primera foto de tus alojamientos. Sube una propia para cambiarla.':'Ahora se muestra un dibujo de ejemplo. Sube una foto para cambiarla.')} Usa una foto horizontal (más ancha que alta).</p><div class="port-prev">${actual?`<img src="${esc(actual)}" alt="Portada actual">`:ART()}</div><p class="row"><label class="btn" style="cursor:pointer">📷 Subir nueva foto de portada<input type="file" accept="image/*" id="a-port-f" hidden></label>${c.portada?'<button type="button" class="ghost" id="a-port-del">Quitar mi foto</button>':''}<a class="btn ghost" href="#inicio">Ver la página de inicio</a></p></div>`;
+  $('a-port-f').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;toast('Subiendo foto…');try{c.portada=await subirFoto(f,'portada')}catch(er){toast('No se pudo subir la foto. Prueba con una foto JPG o PNG.');return}if(await putConfig())toast('Portada cambiada');renderTab()});
+  $('a-port-del')?.addEventListener('click',async()=>{delete c.portada;await putConfig();toast('Se quitó tu foto');renderTab()})}
 
  if(tabAct==='deco'){const L=[...D.decoraciones].sort((a,b)=>a.orden-b.orden);
   const X=extras();
@@ -733,7 +743,6 @@ function renderTab(){const T=$('tab');const c=D.config;
   <div><label for="a-ps">Sellos para el premio</label><input id="a-ps" type="number" min="2" max="20" value="${esc(c.premioSellos)}"></div><div><label for="a-pt">Premio</label><input id="a-pt" value="${esc(c.premioTexto)}"></div>
   <div><label for="a-un">Un sello por</label><input id="a-un" value="${esc(c.unidad)}"></div><div><label for="a-cup">Cupón de agradecimiento por opinar</label><input id="a-cup" value="${esc(c.cuponOpinion)}"></div></div>
   <label for="a-lema">Frase de portada</label><textarea id="a-lema" rows="2">${esc(c.lema)}</textarea>
-  <h3 style="margin-top:20px">Foto de portada</h3><div class="thumbs" id="a-port">${c.portada?`<figure><img src="${esc(c.portada)}" alt=""><div><button type="button" class="del" id="a-port-del">Quitar</button></div></figure>`:'<span class="note">Sin foto elegida: se usa la primera foto de tus alojamientos.</span>'}</div><input type="file" accept="image/*" id="a-port-f" style="margin-top:8px" aria-label="Subir foto de portada">
   <h3 style="margin-top:20px">Textos de la página</h3><div class="f2">${Object.keys(TXT_LBL).map(k=>`<div><label for="tx-${k}">${TXT_LBL[k]}</label><input id="tx-${k}" data-k="${k}" value="${esc((c.textos||{})[k]||TXT_DEF[k])}"></div>`).join('')}</div>
   <label for="a-clave">Nueva contraseña del panel (déjala vacía para no cambiarla)</label><input id="a-clave" type="password" autocomplete="new-password">
   <p><button>Guardar</button></p></form>
@@ -742,8 +751,6 @@ function renderTab(){const T=$('tab');const c=D.config;
   <div class="box"><h3>Copia de seguridad</h3><p class="note">Copia todos los datos para guardarlos o pasarlos a otra computadora.</p><div class="row"><button class="ghost" id="a-copy" type="button">Copiar datos</button><button class="ghost" id="a-paste" type="button">Pegar datos</button></div><textarea id="a-json" rows="3" placeholder="Pega aquí los datos copiados y pulsa Pegar datos" style="margin-top:10px"></textarea></div>`;
   drawQR(T);
   $('fa').addEventListener('submit',async e=>{e.preventDefault();Object.assign(c,{marca:$('a-marca').value.trim()||c.marca,wa:normWa($('a-wa').value)||c.wa,wa2:normWa($('a-wa2').value),waNombre1:$('a-wn1').value.trim(),waNombre2:$('a-wn2').value.trim(),premioSellos:Math.max(2,+$('a-ps').value||10),premioTexto:$('a-pt').value.trim(),unidad:$('a-un').value.trim(),cuponOpinion:$('a-cup').value.trim().toUpperCase(),lema:$('a-lema').value.trim(),textos:Object.fromEntries([...T.querySelectorAll('[data-k]')].map(i=>[i.dataset.k,i.value.trim()]).filter(([k,v])=>v&&v!==TXT_DEF[k]))});if(sb&&$('a-clave').value){const{error}=await sb.auth.updateUser({password:$('a-clave').value});if(error){toast('Contraseña no cambiada: '+error.message);return}}else if($('a-clave').value)c.clave=$('a-clave').value;if(await putConfig())toast('Ajustes guardados');renderTab()});
-  $('a-port-f').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;toast('Subiendo foto…');try{c.portada=await subirFoto(f,'portada')}catch(er){toast('No se pudo subir la foto');return}if(await putConfig())toast('Portada cambiada');renderTab()});
-  $('a-port-del')?.addEventListener('click',async()=>{delete c.portada;await putConfig();renderTab()});
   $('a-copy').addEventListener('click',async()=>{const s=JSON.stringify(D);try{await navigator.clipboard.writeText(s);toast('Datos copiados')}catch(e){$('a-json').value=s;$('a-json').select();toast('Copia el texto del cuadro')}});
   $('a-paste').addEventListener('click',()=>{if(sb){toast('Pegar datos solo funciona en la vista previa');return}try{const n=JSON.parse($('a-json').value);if(!n.config||!n.sedes)throw 0;D=n;save();toast('Datos cargados');renderTab()}catch(e){toast('Los datos pegados no son válidos')}})}
 }
