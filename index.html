@@ -471,7 +471,7 @@ async function cargar(){
  const o=await q('opiniones').order('creado',{ascending:false}).limit(admin?1000:12);D.opiniones=o.data||[];
  if(admin){const k=await q('clientes').order('creado',{ascending:false});D.clientes=k.data||[]}else D.clientes=[];
 }
-function modoDemo(){$('login-msg').innerHTML='Estás en la <strong>vista previa</strong>: aquí no se conecta la base de datos, así que no se puede crear la cuenta con correo. Para probar el panel usa la contraseña 1234. Tu cuenta de dueño se crea desde tu web en internet.'}
+function modoDemo(){try{logged=sessionStorage.getItem(KEY+'-in')==='1'}catch(e){}renderSitio();$('login-msg').innerHTML='Estás en la <strong>vista previa</strong>: aquí no se conecta la base de datos, así que no se puede crear la cuenta con correo. Para probar el panel usa la contraseña 1234. Tu cuenta de dueño se crea desde tu web en internet.'}
 async function iniciarNube(){
  if(!window.supabase||!SB_URL){modoDemo();return}
  try{const cli=window.supabase.createClient(SB_URL,SB_KEY);
@@ -516,7 +516,7 @@ function renderSitio(){
  $('h-deal').innerHTML=top?`<b>${esc(top.big)}</b><span>${esc(top.titulo)}</span>${top.vence?`<span class="note">hasta el ${esc(fmtF(top.vence))}</span>`:''}`:'<b>Desde Bs 10</b>la hora, en cualquiera de nuestras cuatro sedes.';
  const sedes=[...D.sedes].sort((a,b)=>a.orden-b.orden);
  const portada=c.portada||sedes.flatMap(s=>s.fotos)[0];
- $('edit-port').hidden=!logged;
+ $('edit-port').hidden=!(logged&&(!sb||admin));
  $('h-pic').innerHTML=portada?`<img src="${esc(portada)}" alt="">`:ART();
  $('r-sedes').innerHTML=sedes.map(s=>`<a class="tile" href="#alojamientos">${s.fotos[0]?`<img src="${esc(s.fotos[0])}" alt="" loading="lazy">`:ART()}<span class="badge">Desde Bs ${esc(s.hora)}</span><div class="cap"><strong>${esc(s.nombre)}</strong><span>${esc(s.zona)}</span></div></a>`).join('');
  const decos=D.decoraciones.filter(d=>d.activo).sort((a,b)=>a.orden-b.orden);
@@ -618,17 +618,16 @@ $('f-tarjeta').addEventListener('submit',async e=>{e.preventDefault();const w=no
 
 /* ---------- PANEL ---------- */
 let tabAct='resumen',logged=false;
-try{logged=sessionStorage.getItem(KEY+'-in')==='1'}catch(e){}
 $('f-login').addEventListener('submit',async e=>{e.preventDefault();
  if(sb){const{error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('clave').value});
   if(error){$('login-msg').textContent=/confirm/i.test(error.message)?'Primero confirma tu correo con el enlace que te enviamos.':'Correo o contraseña incorrectos.';return}
   const{data}=await sb.rpc('es_admin');admin=!!data;if(!admin){$('login-msg').textContent='Esta cuenta no es la del dueño.';await sb.auth.signOut();return}
   logged=true;$('clave').value='';await cargar();renderSitio();showPanel();return}
- if($('clave').value===D.config.clave){logged=true;try{sessionStorage.setItem(KEY+'-in','1')}catch(e){}$('clave').value='';showPanel()}else $('login-msg').textContent='Contraseña incorrecta.'});
+ if($('clave').value===D.config.clave){logged=true;try{sessionStorage.setItem(KEY+'-in','1')}catch(e){}$('clave').value='';renderSitio();showPanel()}else $('login-msg').textContent='Contraseña incorrecta.'});
 $('registro').addEventListener('click',async()=>{const email=$('email').value.trim(),pw=$('clave').value;if(!email||pw.length<8){$('login-msg').textContent='Escribe tu correo y una contraseña de al menos 8 caracteres.';return}
  const{error}=await sb.auth.signUp({email,password:pw,options:{emailRedirectTo:location.href.split('#')[0]+'#panel'}});
  $('login-msg').textContent=error?'No se pudo crear: '+error.message:'Listo. Revisa tu correo, confirma la cuenta y luego entra aquí.'});
-$('salir').addEventListener('click',async()=>{if(sb){await sb.auth.signOut();admin=false;await cargar();renderSitio()}logged=false;try{sessionStorage.removeItem(KEY+'-in')}catch(e){}showPanel()});
+$('salir').addEventListener('click',async()=>{logged=false;if(sb){await sb.auth.signOut();admin=false;await cargar()}renderSitio();try{sessionStorage.removeItem(KEY+'-in')}catch(e){}showPanel()});
 const TABS=[['resumen','Resumen'],['portada','📷 Foto de portada'],['promos','Promociones'],['sedes','Alojamientos y fotos'],['deco','Decoración'],['estadia','Mi estadía y productos'],['opis','Opiniones'],['clientes','Clientes y lealtad'],['ajustes','Página, ajustes y QR']];
 function showPanel(){$('login').hidden=logged;$('adm').hidden=!logged;if(!logged)return;
  $('tabs').innerHTML=TABS.map(([k,t])=>`<button role="tab" data-tab="${k}" aria-selected="${k===tabAct}">${t}</button>`).join('');renderTab()}
