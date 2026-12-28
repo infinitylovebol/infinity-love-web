@@ -232,6 +232,7 @@ nav.top .links a{position:relative}nav.top .links a::after{content:"";position:a
 nav.top .links a:hover::after,nav.top .links a[aria-current]::after{transform:scaleX(1)}
 .gear svg{transition:transform .6s ease}.gear:hover svg{transform:rotate(120deg)}
 .stamps i.on{animation:entra .4s both}
+.avisos{margin:0 0 12px;padding-left:18px;display:grid;gap:6px;font-size:14px}.avisos li::marker{color:var(--acc)}
 dialog[open]{animation:entra .3s ease-out}
 .card-l{transition:transform .4s ease}.card-l:hover{transform:rotate(-1.5deg) scale(1.02)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.rv{opacity:1;transform:none}}
@@ -260,7 +261,7 @@ dialog[open]{animation:entra .3s ease-out}
       <h1 id="h-marca">Infinity Love Alojamientos</h1>
       <p class="lead" id="h-lema">Cuatro alojamientos en La Paz y El Alto, por hora o por noche. Limpios, seguros y a buen precio.</p>
       <div class="deal" id="h-deal"></div>
-      <div class="cta"><a class="btn play" id="h-wa" href="#"><span aria-hidden="true">▶</span> <span data-t="btnReservar">Reservar por WhatsApp</span></a><a class="btn info" href="#alojamientos"><span aria-hidden="true">ⓘ</span> <span data-t="btnVer">Ver alojamientos</span></a></div>
+      <div class="cta"><a class="btn play" id="h-wa" data-res="" href="#"><span aria-hidden="true">▶</span> <span data-t="btnReservar">Reservar por WhatsApp</span></a><a class="btn info" href="#alojamientos"><span aria-hidden="true">ⓘ</span> <span data-t="btnVer">Ver alojamientos</span></a></div>
     </div>
   </header>
   <div class="w filas">
@@ -396,6 +397,16 @@ dialog[open]{animation:entra .3s ease-out}
   <div><strong id="f-marca" style="font:24px 'DM Serif Display',serif">Infinity Love</strong><br><span id="f-tel" style="white-space:pre-line"></span></div>
   <div class="note" style="color:#f3b9c7" data-t="pie">Pagos por QR bancario o efectivo. Reservas por WhatsApp.</div>
 </div></footer>
+<dialog id="dlg-res" aria-labelledby="res-t"><form id="f-res">
+ <h3 id="res-t" style="margin-top:0">Antes de reservar</h3>
+ <p style="margin:0 0 10px">Regístrate y obtén tu <b>tarjeta de fidelidad</b>: sumas un sello en cada visita y ganas premios.</p>
+ <ul class="avisos"><li><b>Solo mayores de 18 años.</b> Las reservas son exclusivas para personas mayores de edad.</li><li><b>Nombre clave permitido.</b> Si prefieres, usa un nombre clave en lugar de tu nombre real. La edad, en cambio, debe ser la verdadera.</li><li><b>Carnet al ingresar.</b> Te pediremos tu carnet de identidad para verificar tu edad.</li></ul>
+ <label for="r-nom">Nombre o nombre clave</label><input id="r-nom" required maxlength="40" autocomplete="nickname">
+ <div class="f2"><div><label for="r-wa">WhatsApp</label><input id="r-wa" type="tel" required inputmode="tel" placeholder="70000000" autocomplete="tel"></div><div><label for="r-edad">Edad</label><input id="r-edad" type="number" required min="18" max="110" inputmode="numeric"></div></div>
+ <label class="chk" style="display:flex;gap:8px;align-items:flex-start;margin-top:12px"><input type="checkbox" id="r-ok" required style="width:auto;margin-top:3px"> <span>Confirmo que soy mayor de edad y que presentaré mi carnet al ingresar.</span></label>
+ <p class="note" id="r-msg" role="alert"></p>
+ <div class="row" style="margin-top:6px"><button class="wa" id="r-go">Registrarme y reservar</button><button type="button" class="ghost" id="r-no">Cancelar</button></div>
+</form></dialog>
 <dialog id="dlg-wa"><h3>¿A qué número quieres escribir?</h3><div id="wa-opts" class="row" style="flex-direction:column;align-items:stretch;gap:10px"></div><form method="dialog"><p><button class="ghost" style="width:100%">Cancelar</button></p></form></dialog>
 <div class="pedido d-bar" id="d-bar" hidden><div class="w row"><span id="d-bar-t"></span><button type="button" id="d-ver">Ver pedido</button></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -493,6 +504,21 @@ function abrirWa(url){const c=D.config;if(!c.wa2){location.href=url;return}
  $('wa-opts').innerHTML=[[c.waNombre1||'Número 1',c.wa],[c.waNombre2||'Número 2',c.wa2]].map(([n,w])=>`<a class="btn wa" href="https://wa.me/${encodeURIComponent(w)}${q?'?'+esc(q):''}">${esc(n)} · +${esc(w)}</a>`).join('');
  $('dlg-wa').showModal()}
 $('wa-opts').addEventListener('click',()=>$('dlg-wa').close());
+let resUrl='';const RES_KEY=KEY+'-cliente';
+function pedirRegistro(a){resUrl=a.href;let g={};try{g=JSON.parse(localStorage.getItem(RES_KEY)||'{}')}catch(e){}
+ $('r-nom').value=g.nombre||'';$('r-wa').value=g.wa||'';$('r-edad').value=g.edad||'';$('r-edad').readOnly=!!g.edad;$('r-ok').checked=false;$('r-msg').textContent='';$('dlg-res').showModal()}
+$('r-no').addEventListener('click',()=>$('dlg-res').close());
+$('f-res').addEventListener('submit',async e=>{e.preventDefault();const nom=$('r-nom').value.trim(),w=normWa($('r-wa').value),ed=+$('r-edad').value;
+ if(w.length<10||w.length>15){$('r-msg').textContent='Revisa tu número de WhatsApp.';return}
+ if(!(ed>=18)){$('r-msg').textContent='Las reservas son solo para mayores de 18 años.';return}
+ $('r-go').disabled=true;let cl=null;
+ try{if(sb){const{data,error}=await sb.rpc('registrar_cliente',{p_nombre:nom,p_wa:w,p_edad:ed});if(error)throw error;cl=data?.[0]}
+  else{cl=D.clientes.find(c=>c.wa===w);if(cl)cl.nombre=nom;else{cl={id:uid(),nombre:nom,wa:w,edad:ed,sellos:0,canjes:0,visitas:[],creado:hoy()};D.clientes.unshift(cl);cl.nuevo=true}save()}}
+ catch(err){$('r-go').disabled=false;$('r-msg').textContent='No se pudo registrar. Intenta de nuevo.';return}
+ $('r-go').disabled=false;try{localStorage.setItem(RES_KEY,JSON.stringify({nombre:nom,wa:w,edad:ed}))}catch(e){}
+ $('dlg-res').close();toast(cl?.nuevo?'¡Listo! Ya tienes tu tarjeta de fidelidad':'Tarjeta de fidelidad al día');
+ const u=new URL(resUrl);const t=(u.searchParams.get('text')||'')+`\nA nombre de: ${nom} (${ed} años).`;u.searchParams.set('text',t);abrirWa(u.toString())});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-res]');if(!a||e.defaultPrevented||a.closest('#v-panel'))return;e.preventDefault();pedirRegistro(a)});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://wa.me/"]');if(!a||e.defaultPrevented||a.closest('#wa-opts,#v-panel'))return;
  if(!D.config.wa2||!a.href.startsWith('https://wa.me/'+D.config.wa+'?')&&a.href!=='https://wa.me/'+D.config.wa)return;e.preventDefault();abrirWa(a.href)});
 const sedeN=id=>id==='todas'?'Todas las sedes':(D.sedes.find(s=>s.id===id)?.nombre||'');
@@ -534,7 +560,7 @@ function renderSitio(){
   <div class="b"><h3>${esc(s.nombre)}</h3><div class="note">${esc(s.direccion)}</div>
   <div class="price"><div>Por hora desde<strong>Bs ${esc(s.hora)}</strong></div><div>Por noche desde<strong>Bs ${esc(s.noche)}</strong></div></div>
   ${s.cap?`<div class="tags"><span>${esc(s.cap)}</span></div>`:''}${s.servicios.length?grupo('s:'+s.id,'Servicios',s.servicios.length,`<div class="tags" style="padding-bottom:10px">${s.servicios.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`):''}
-  <div class="acts"><a class="btn wa" href="${esc(waLink(`Hola, quiero reservar en ${s.nombre} (${s.zona}).`))}">Reservar</a><a class="btn ghost" target="_blank" rel="noopener" href="${esc(/^https:\/\//.test(s.mapa||'')?s.mapa:/^https:\/\//.test(s.coords||'')?s.coords:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.coords||(s.direccion+', La Paz, Bolivia')))}">Cómo llegar</a></div></div></article>`).join('');
+  <div class="acts"><a class="btn wa" data-res="${esc(s.nombre)}" href="${esc(waLink(`Hola, quiero reservar en ${s.nombre} (${s.zona}).`))}">Reservar</a><a class="btn ghost" target="_blank" rel="noopener" href="${esc(/^https:\/\//.test(s.mapa||'')?s.mapa:/^https:\/\//.test(s.coords||'')?s.coords:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.coords||(s.direccion+', La Paz, Bolivia')))}">Cómo llegar</a></div></div></article>`).join('');
  $('promos').innerHTML=v.length?v.map(p=>`<article class="promo"><span class="big">${esc(p.big)}</span><h3 style="margin:0">${esc(p.titulo)}</h3><p style="margin:0">${esc(p.detalle)}</p><small>${esc(sedeN(p.sede))}${p.vence?' · hasta el '+esc(fmtF(p.vence)):''}</small>${p.codigo?`<div>Código <code>${esc(p.codigo)}</code></div>`:''}<a class="btn" style="margin-top:8px;align-self:start" href="${esc(waLink(`Hola, quiero usar la promoción "${p.titulo}"${p.codigo?' código '+p.codigo:''}.`))}">Lo quiero</a></article>`).join(''):'<p>Pronto publicaremos nuevas promociones.</p>';
  const ops=D.opiniones;
  const dest=ops.filter(o=>o.destacada).slice(0,6);
