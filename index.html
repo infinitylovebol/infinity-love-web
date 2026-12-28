@@ -185,7 +185,6 @@ footer{background:#0a0406;border-top:1px solid var(--line)}
 #extras-ver .prods{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.prod.xp{align-items:center}.prod.xp .q{flex:none}.emo{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ff3d6a33,#ff3d6a0d);border:1px solid #ff3d6a44;font-size:28px;line-height:1;transition:transform .3s}
 .prod.xp:hover .emo{transform:scale(1.12) rotate(-6deg)}.xprecio{color:var(--acc);font-size:15px}
 .port-prev{aspect-ratio:16/8;border-radius:10px;overflow:hidden;background:#000;margin:10px 0}.port-prev img,.port-prev svg{width:100%;height:100%;object-fit:cover;display:block}
-.edit-port{position:absolute;right:16px;bottom:16px;z-index:3;background:#000a;color:#fff;font-size:14px}
 .det{border:1px solid var(--line);border-radius:12px;padding:0 12px;background:rgba(255,255,255,.03)}.det>summary{cursor:pointer;list-style:none;padding:10px 0;font-weight:700;color:var(--acc);display:flex;justify-content:space-between;align-items:center}.det>summary::-webkit-details-marker{display:none}.det>summary small{color:var(--soft);font-weight:400;margin-left:6px;margin-right:auto}.det>summary::after{content:"▾";transition:transform .25s}.det[open]>summary::after{transform:rotate(180deg)}.det[open]>ul{animation:entra .35s ease both}.det ul{margin:0 0 10px}.det .noinc{margin-bottom:10px}
 .grp{margin:8px 0}.grp .prods{padding-bottom:10px}.gsel{font-style:normal;font-size:12px;background:var(--acc);color:#fff;border-radius:999px;padding:2px 9px;margin-right:8px}
 .dnum{color:var(--acc);font:400 26px "Bebas Neue",sans-serif;margin-right:4px}.deco .frase{font-style:italic;color:#ffd27a;margin:2px 0}.deco .noinc{font-size:13px;color:var(--soft);margin:4px 0 0;border-top:1px dashed var(--line);padding-top:8px}
@@ -256,7 +255,6 @@ dialog[open]{animation:entra .3s ease-out}
   <header class="bill">
     <div class="bill-pic" id="h-pic"></div>
     <div class="corazones" id="corazones" aria-hidden="true"></div>
-    <a class="btn edit-port" id="edit-port" href="#panel" hidden>📷 Cambiar foto de portada</a>
     <div class="w bill-txt">
       <img class="bill-logo" src="logo.png" alt="" width="510" height="420">
       <h1 id="h-marca">Infinity Love Alojamientos</h1>
@@ -518,7 +516,6 @@ function renderSitio(){
  $('h-deal').innerHTML=top?`<b>${esc(top.big)}</b><span>${esc(top.titulo)}</span>${top.vence?`<span class="note">hasta el ${esc(fmtF(top.vence))}</span>`:''}`:'<b>Desde Bs 10</b>la hora, en cualquiera de nuestras cuatro sedes.';
  const sedes=[...D.sedes].sort((a,b)=>a.orden-b.orden);
  const portada=c.portada||sedes.flatMap(s=>s.fotos)[0];
- $('edit-port').hidden=!(logged&&(!sb||admin));
  $('h-pic').innerHTML=portada?`<img src="${esc(portada)}" alt="">`:ART();
  $('r-sedes').innerHTML=sedes.map(s=>`<a class="tile" href="#alojamientos">${s.fotos[0]?`<img src="${esc(s.fotos[0])}" alt="" loading="lazy">`:ART()}<span class="badge">Desde Bs ${esc(s.hora)}</span><div class="cap"><strong>${esc(s.nombre)}</strong><span>${esc(s.zona)}</span></div></a>`).join('');
  const decos=D.decoraciones.filter(d=>d.activo).sort((a,b)=>a.orden-b.orden);
@@ -637,7 +634,6 @@ $('salir').addEventListener('click',async()=>{logged=false;if(sb){await sb.auth.
 const TABS=[['resumen','Resumen'],['portada','📷 Foto de portada'],['promos','Promociones'],['sedes','Alojamientos y fotos'],['deco','Decoración'],['estadia','Mi estadía y productos'],['opis','Opiniones'],['clientes','Clientes y lealtad'],['ajustes','Página, ajustes y QR']];
 function showPanel(){$('login').hidden=logged;$('adm').hidden=!logged;if(!logged)return;
  $('tabs').innerHTML=TABS.map(([k,t])=>`<button role="tab" data-tab="${k}" aria-selected="${k===tabAct}">${t}</button>`).join('');renderTab()}
-$('edit-port').addEventListener('click',()=>{tabAct='portada'});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tabAct=b.dataset.tab;showPanel()});
 
 const sedeOpts=(sel,todas)=>(todas?`<option value="todas">Todas las sedes</option>`:'')+D.sedes.map(s=>`<option value="${esc(s.id)}" ${s.id===sel?'selected':''}>${esc(s.nombre)}</option>`).join('');
